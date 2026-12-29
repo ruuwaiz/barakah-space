@@ -1,0 +1,1984 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BARAKAH SPACE — Platform Pembelajaran Islam Modern</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#08080a',
+                        charcoal: '#121216',
+                        'charcoal-light': '#1b1b22',
+                        gold: {
+                            DEFAULT: '#d4af37',
+                            light: '#f3e5ab',
+                            dark: '#9c7c1a',
+                            glow: 'rgba(212, 175, 55, 0.22)'
+                        },
+                        ivory: '#f8f5f0',
+                        muted: '#9ca3af'
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', '"Cormorant Garamond"', 'serif'],
+                        cormorant: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #08080a;
+            color: #f8f5f0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #08080a; }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(212, 175, 55, 0.35);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(212, 175, 55, 0.7); }
+
+        /* Subtle Ambient Dot Pattern */
+        .bg-noise {
+            background-image: radial-gradient(rgba(212, 175, 55, 0.045) 1px, transparent 0);
+            background-size: 32px 32px;
+        }
+
+        /* Floating Glowing Orbs */
+        @keyframes floatOrb1 {
+            0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.2; }
+            50% { transform: translate(45px, -55px) scale(1.16); opacity: 0.34; }
+        }
+        @keyframes floatOrb2 {
+            0%, 100% { transform: translate(0, 0) scale(1.08); opacity: 0.14; }
+            50% { transform: translate(-55px, 45px) scale(0.92); opacity: 0.26; }
+        }
+        .orb-1 { animation: floatOrb1 14s ease-in-out infinite; }
+        .orb-2 { animation: floatOrb2 18s ease-in-out infinite; }
+
+        /* Hero Staggered Reveal */
+        .hero-reveal {
+            opacity: 0;
+            transform: translateY(26px);
+            animation: heroReveal 1.05s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes heroReveal {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Scroll Reveal Utility */
+        .reveal {
+            opacity: 0;
+            transform: translateY(32px);
+            transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: opacity, transform;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Gold Shimmer Text */
+        .text-gold-shimmer {
+            background: linear-gradient(110deg, #f3e5ab 18%, #d4af37 44%, #fff8d6 55%, #d4af37 76%, #9c7c1a 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: goldShimmer 6.5s linear infinite;
+        }
+        @keyframes goldShimmer {
+            to { background-position: 200% center; }
+        }
+
+        /* Infinite Horizontal Marquee */
+        @keyframes marquee {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-marquee {
+            display: flex;
+            width: max-content;
+            animation: marquee 56s linear infinite;
+        }
+        .marquee-container:hover .animate-marquee {
+            animation-play-state: paused;
+        }
+
+        /* Glassmorphic Card Styles */
+        .luxury-card {
+            background: linear-gradient(145deg, rgba(18, 18, 22, 0.92), rgba(10, 10, 14, 0.96));
+            border: 1px solid rgba(212, 175, 55, 0.18);
+            transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.25s ease-out;
+        }
+        .luxury-card:hover {
+            border-color: rgba(212, 175, 55, 0.55);
+            box-shadow: 0 20px 50px -15px rgba(212, 175, 55, 0.18), 0 0 0 1px rgba(212, 175, 55, 0.14);
+        }
+
+        /* Filter Tabs */
+        .filter-tab {
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            background: rgba(18, 18, 22, 0.72);
+            color: rgba(248, 245, 240, 0.75);
+            transition: all 0.3s ease;
+        }
+        .filter-tab:hover {
+            border-color: rgba(212, 175, 55, 0.55);
+            color: #f3e5ab;
+        }
+        .filter-tab.active {
+            background: linear-gradient(135deg, #9c7c1a, #d4af37, #f3e5ab);
+            color: #08080a;
+            border-color: transparent;
+            box-shadow: 0 0 24px rgba(212, 175, 55, 0.32);
+            font-weight: 700;
+        }
+
+        /* Modal Transitions */
+        .modal-backdrop {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        .modal-backdrop.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .modal-panel {
+            transform: translateY(24px) scale(0.97);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .modal-backdrop.open .modal-panel {
+            transform: translateY(0) scale(1);
+        }
+
+        /* Decorative Gold Hairline */
+        .gold-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.48), transparent);
+        }
+
+        /* Publication-Grade Print Stylesheet for PDF Export */
+        @media print {
+            body {
+                background: #ffffff !important;
+                color: #111111 !important;
+                font-family: 'Plus Jakarta Sans', sans-serif !important;
+            }
+            header, footer, main, .no-print, #chapter-modal, .bg-noise, .orb-1, .orb-2 {
+                display: none !important;
+            }
+            #doc-modal {
+                position: static !important;
+                opacity: 1 !important;
+                pointer-events: auto !important;
+                background: #ffffff !important;
+                padding: 0 !important;
+                display: block !important;
+            }
+            #doc-modal .modal-panel {
+                transform: none !important;
+                max-width: 100% !important;
+                max-height: none !important;
+                overflow: visible !important;
+                background: #ffffff !important;
+                color: #111111 !important;
+                border: none !important;
+                box-shadow: none !important;
+                padding: 0 !important;
+            }
+            #doc-modal * {
+                color: #111111 !important;
+                background: transparent !important;
+                border-color: #cccccc !important;
+            }
+            #doc-modal .print-break {
+                page-break-inside: avoid;
+                margin-bottom: 18px;
+                padding-bottom: 14px;
+                border-bottom: 1px solid #dddddd !important;
+            }
+            #doc-modal h2, #doc-modal h3, #doc-modal h4 {
+                font-family: 'Playfair Display', serif !important;
+                color: #000000 !important;
+            }
+        }
+    </style>
+</head>
+<body class="relative selection:bg-gold/30 selection:text-gold-light">
+
+    <!-- Background Ambient Atmospheric Layer -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-noise no-print">
+        <div class="orb-1 absolute -top-28 -left-24 w-[420px] h-[420px] md:w-[620px] md:h-[620px] rounded-full bg-gold/20 blur-[130px]"></div>
+        <div class="orb-2 absolute top-[42%] -right-32 w-[380px] h-[380px] md:w-[560px] md:h-[560px] rounded-full bg-[#8a6d1c]/20 blur-[140px]"></div>
+        <div class="absolute bottom-0 left-1/4 w-[360px] h-[360px] rounded-full bg-gold/10 blur-[130px]"></div>
+        <div class="hidden lg:block absolute inset-y-0 left-[10%] w-px bg-gradient-to-b from-transparent via-gold/10 to-transparent"></div>
+        <div class="hidden lg:block absolute inset-y-0 right-[10%] w-px bg-gradient-to-b from-transparent via-gold/10 to-transparent"></div>
+    </div>
+
+    <!-- 1. STICKY GLASSMORPHIC NAVBAR -->
+    <header class="fixed top-0 inset-x-0 z-40 transition-all duration-300 no-print">
+        <div class="h-[2px] w-full bg-white/5">
+            <div id="scroll-progress" class="h-full bg-gradient-to-r from-gold-dark via-gold to-gold-light w-0 transition-all duration-75 shadow-[0_0_12px_#d4af37]"></div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-3">
+            <div class="backdrop-blur-xl bg-charcoal/80 border border-gold/20 rounded-2xl px-4 sm:px-6 py-3 flex items-center justify-between shadow-2xl shadow-black/60">
+                <a href="#hero" class="flex items-center gap-3 group">
+                    <div class="w-9 h-9 rounded-full border border-gold/50 bg-obsidian flex items-center justify-center group-hover:border-gold-light transition-colors">
+                        <span class="font-serif text-gold text-sm font-bold tracking-wider">BS</span>
+                    </div>
+                    <div class="hidden sm:block">
+                        <p class="text-[11px] uppercase tracking-[0.22em] text-gold font-semibold">BARAKAH SPACE</p>
+                        <p class="text-[10px] text-muted">Pembelajaran Islam Modern</p>
+                    </div>
+                </a>
+
+                <nav class="hidden lg:flex items-center gap-6 text-[11px] uppercase tracking-[0.18em] text-ivory/80">
+                    <a href="#hero" class="hover:text-gold-light transition-colors">Tentang</a>
+                    <a href="#asatidzah" class="hover:text-gold-light transition-colors">Asatidzah</a>
+                    <a href="#biografi" class="hover:text-gold-light transition-colors">Biografi</a>
+                    <a href="#catatan" class="hover:text-gold-light transition-colors">Catatan PDF</a>
+                    <a href="#kurikulum" class="hover:text-gold-light transition-colors">19 Bab</a>
+                    <a href="#refleksi" class="hover:text-gold-light transition-colors">Cermin Hati</a>
+                </nav>
+
+                <!-- Live Progress Badge -->
+                <div class="flex items-center gap-2.5 bg-obsidian/85 border border-gold/25 rounded-full px-3.5 py-1.5" title="Progres Pembelajaran Anda">
+                    <div class="relative w-6 h-6 flex items-center justify-center">
+                        <svg class="w-6 h-6 -rotate-90" viewBox="0 0 36 36">
+                            <path class="text-white/10" stroke-width="3" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                            <path id="nav-progress-ring" class="text-gold transition-all duration-700" stroke-dasharray="0, 100" stroke-width="3" stroke-linecap="round" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                        </svg>
+                        <span id="nav-progress-text" class="absolute text-[9px] font-bold text-gold-light">0%</span>
+                    </div>
+                    <span class="text-xs text-ivory/85 font-medium"><span id="completed-count">0</span>/19 Bab</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="relative z-10 no-print">
+
+        <!-- 2. PLATFORM INTRO HERO SECTION -->
+        <section id="hero" class="min-h-screen flex items-center justify-center pt-28 pb-20 px-4 sm:px-6 lg:px-8 relative">
+            <div class="max-w-5xl mx-auto text-center">
+                <div class="hero-reveal inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-gold/30 bg-charcoal/65 backdrop-blur-md mb-8" style="animation-delay: 0.08s;">
+                    <span class="w-1.5 h-1.5 rounded-full bg-gold animate-pulse"></span>
+                    <span class="text-[10px] sm:text-xs uppercase tracking-[0.26em] text-gold-light font-medium">PLATFORM PEMBELAJARAN ISLAM MODERN</span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-gold animate-pulse"></span>
+                </div>
+
+                <h1 class="hero-reveal font-serif text-5xl sm:text-7xl lg:text-8xl font-normal leading-[1.06] tracking-tight mb-6" style="animation-delay: 0.22s;">
+                    <span class="text-gold-shimmer">BARAKAH</span><br />
+                    <span class="italic text-ivory">SPACE</span>
+                </h1>
+
+                <p class="hero-reveal font-cormorant italic text-lg sm:text-2xl text-gold-light/90 max-w-3xl mx-auto mb-5" style="animation-delay: 0.34s;">
+                    &ldquo;Ruang pulang untuk belajar, merenung, dan menata hati&mdash;dari intisari bacaan hingga kajian video para Asatidzah.&rdquo;
+                </p>
+
+                <p class="hero-reveal text-sm sm:text-base text-ivory/72 max-w-2xl mx-auto leading-relaxed font-light mb-10" style="animation-delay: 0.48s;">
+                    Platform pembelajaran Islam modern tempat siapa pun dapat membaca catatan kajian mendalam, mengunduh dokumen dalam format PDF &amp; Word (.doc) yang dapat diedit, serta menonton langsung video sumber aslinya.
+                </p>
+
+                <div class="hero-reveal flex flex-col sm:flex-row items-center justify-center gap-4" style="animation-delay: 0.64s;">
+                    <a href="#kurikulum" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-gradient-to-r from-gold-dark via-gold to-gold-light text-obsidian font-semibold text-xs sm:text-sm uppercase tracking-[0.15em] hover:shadow-[0_0_32px_rgba(212,175,55,0.45)] transition-all duration-300 transform hover:-translate-y-0.5">
+                        Mulai Pembelajaran (19 Bab)
+                        <i data-lucide="arrow-down" class="w-4 h-4"></i>
+                    </a>
+                    <a href="#catatan" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full border border-gold/35 bg-charcoal/55 backdrop-blur-md text-ivory hover:border-gold hover:text-gold-light text-xs sm:text-sm uppercase tracking-[0.14em] transition-all duration-300">
+                        <i data-lucide="file-down" class="w-4 h-4 text-gold"></i>
+                        Pustaka Catatan (PDF &amp; DOC)
+                    </a>
+                </div>
+
+                <div class="hero-reveal mt-16 sm:mt-20 flex flex-col items-center gap-2 opacity-60" style="animation-delay: 0.88s;">
+                    <span class="text-[10px] uppercase tracking-[0.28em] text-gold-light">Gulir untuk menyelami</span>
+                    <div class="w-px h-12 bg-gradient-to-b from-gold to-transparent"></div>
+                </div>
+            </div>
+        </section>
+
+        <div class="gold-divider max-w-4xl mx-auto"></div>
+
+        <!-- 3. DIREKTORI ASATIDZAH -->
+        <section id="asatidzah" class="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="reveal text-center md:text-left md:flex items-end justify-between gap-6 mb-14">
+                <div>
+                    <p class="text-xs uppercase tracking-[0.26em] text-gold mb-3 font-medium">Peta Jalan Kurasi</p>
+                    <h2 class="font-serif text-3xl sm:text-5xl text-ivory font-normal">
+                        Daftar <span class="italic text-gold-light">Asatidzah</span>
+                    </h2>
+                </div>
+                <p class="text-sm text-ivory/65 max-w-md leading-relaxed mt-4 md:mt-0">
+                    Barakah Space dirancang untuk terus berkembang menghimpun mutiara ilmu dari para Asatidzah Ahlussunnah terpercaya di Indonesia.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Active Scholar Card -->
+                <div class="reveal luxury-card rounded-3xl p-7 flex flex-col justify-between group border-gold/45 bg-gradient-to-br from-charcoal via-charcoal to-obsidian relative overflow-hidden">
+                    <div class="absolute -right-8 -top-8 w-32 h-32 rounded-full bg-gold/15 blur-2xl pointer-events-none"></div>
+                    <div>
+                        <div class="flex items-center justify-between mb-6 gap-2 flex-wrap">
+                            <div class="w-12 h-12 rounded-2xl border border-gold/50 bg-obsidian flex items-center justify-center font-serif text-gold text-lg font-bold">
+                                AZ
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-gold/20 border border-gold/50 text-[10px] uppercase tracking-[0.16em] text-gold-light font-semibold">
+                                AKTIF &bull; 3 Kajian &bull; 19 Bab
+                            </span>
+                        </div>
+                        <h3 class="font-serif text-2xl text-ivory group-hover:text-gold-light transition-colors mb-2">
+                            Ustadz Abdurrahman Zahier, BBA
+                        </h3>
+                        <p class="text-xs text-ivory/65 leading-relaxed mb-6">
+                            Pengajar, pembicara kajian Islam, dan konsultan bisnis syariah yang menetap di Madinah.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-gold/20 flex flex-col gap-2.5 text-xs font-medium">
+                        <a href="#biografi" class="flex items-center justify-between text-gold-light hover:text-gold transition-colors">
+                            <span class="uppercase tracking-[0.15em]">Lihat Biografi &amp; Kajian</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                        </a>
+                        <a href="https://www.youtube.com/@abdurrahmaanzahier" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full border border-gold/35 bg-obsidian/80 text-ivory/85 hover:border-gold hover:text-gold-light transition-all text-[11px] uppercase tracking-[0.12em]">
+                            <i data-lucide="youtube" class="w-3.5 h-3.5 text-gold"></i>
+                            YouTube Resmi (@abdurrahmaanzahier)
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Roadmap Scholars -->
+                <div class="reveal luxury-card rounded-3xl p-7 flex flex-col justify-between opacity-75 hover:opacity-100" style="transition-delay: 60ms;">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="w-12 h-12 rounded-2xl border border-white/15 bg-obsidian flex items-center justify-center font-serif text-ivory/60 text-lg font-semibold">
+                                KB
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-white/5 border border-white/15 text-[10px] uppercase tracking-[0.18em] text-muted font-medium">
+                                SEGERA HADIR
+                            </span>
+                        </div>
+                        <h3 class="font-serif text-2xl text-ivory/90 mb-2">Ustadz Khalid Basalamah</h3>
+                        <p class="text-xs text-muted leading-relaxed mb-6">
+                            Kurasi kajian sirah nabawiyah, tauhid, dan nasihat kehidupan sedang dipersiapkan.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-white/10 text-[11px] uppercase tracking-[0.16em] text-muted">
+                        Dalam Antrean Kurasi
+                    </div>
+                </div>
+
+                <div class="reveal luxury-card rounded-3xl p-7 flex flex-col justify-between opacity-75 hover:opacity-100" style="transition-delay: 120ms;">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="w-12 h-12 rounded-2xl border border-white/15 bg-obsidian flex items-center justify-center font-serif text-ivory/60 text-lg font-semibold">
+                                NS
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-white/5 border border-white/15 text-[10px] uppercase tracking-[0.18em] text-muted font-medium">
+                                SEGERA HADIR
+                            </span>
+                        </div>
+                        <h3 class="font-serif text-2xl text-ivory/90 mb-2">Ustadz Nursamsul</h3>
+                        <p class="text-xs text-muted leading-relaxed mb-6">
+                            Kurasi tadabbur, akhlak harian, dan penguatan iman sedang dalam tahap penyusunan catatan.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-white/10 text-[11px] uppercase tracking-[0.16em] text-muted">
+                        Dalam Antrean Kurasi
+                    </div>
+                </div>
+
+                <div class="reveal luxury-card rounded-3xl p-7 flex flex-col justify-between opacity-75 hover:opacity-100" style="transition-delay: 180ms;">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="w-12 h-12 rounded-2xl border border-white/15 bg-obsidian flex items-center justify-center font-serif text-ivory/60 text-lg font-semibold">
+                                SR
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-white/5 border border-white/15 text-[10px] uppercase tracking-[0.18em] text-muted font-medium">
+                                SEGERA HADIR
+                            </span>
+                        </div>
+                        <h3 class="font-serif text-2xl text-ivory/90 mb-2">Ustadz Syafiq Riza Basalamah</h3>
+                        <p class="text-xs text-muted leading-relaxed mb-6">
+                            Kurasi fiqih keluarga, penyembuhan jiwa, dan muhasabah diri sedang dipersiapkan.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-white/10 text-[11px] uppercase tracking-[0.16em] text-muted">
+                        Dalam Antrean Kurasi
+                    </div>
+                </div>
+
+                <div class="reveal luxury-card rounded-3xl p-7 flex flex-col justify-between opacity-75 hover:opacity-100" style="transition-delay: 240ms;">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="w-12 h-12 rounded-2xl border border-white/15 bg-obsidian flex items-center justify-center font-serif text-ivory/60 text-lg font-semibold">
+                                MN
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-white/5 border border-white/15 text-[10px] uppercase tracking-[0.18em] text-muted font-medium">
+                                SEGERA HADIR
+                            </span>
+                        </div>
+                        <h3 class="font-serif text-2xl text-ivory/90 mb-2">Ustadz Muhammad Nuzul Dzikri</h3>
+                        <p class="text-xs text-muted leading-relaxed mb-6">
+                            Kurasi tazkiyatun nafs, adab menuntut ilmu, dan hikmah harian sedang dipersiapkan.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-white/10 text-[11px] uppercase tracking-[0.16em] text-muted">
+                        Dalam Antrean Kurasi
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="gold-divider max-w-4xl mx-auto"></div>
+
+        <!-- 4. BIOGRAFI LENGKAP USTADZ ABDURRAHMAN ZAHIER, BBA -->
+        <section id="biografi" class="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="reveal luxury-card rounded-3xl p-7 sm:p-12 lg:p-14 relative overflow-hidden">
+                <div class="absolute -left-24 -bottom-24 w-72 h-72 rounded-full bg-gold/10 blur-3xl pointer-events-none"></div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
+                    <!-- Gold Monogram Emblem -->
+                    <div class="lg:col-span-4 flex flex-col items-center text-center">
+                        <div class="relative w-44 h-44 sm:w-52 sm:h-52 rounded-full p-[2px] bg-gradient-to-br from-gold-light via-gold to-gold-dark shadow-[0_0_50px_rgba(212,175,55,0.22)]">
+                            <div class="w-full h-full rounded-full bg-obsidian flex flex-col items-center justify-center border border-gold/30">
+                                <span class="font-serif text-5xl sm:text-6xl text-gold-shimmer font-semibold tracking-wider">AZ</span>
+                                <span class="text-[10px] uppercase tracking-[0.3em] text-gold-light/80 mt-2">Madinah</span>
+                            </div>
+                        </div>
+                        <div class="mt-6 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-obsidian border border-gold/30 text-[11px] uppercase tracking-[0.2em] text-gold-light">
+                            <i data-lucide="map-pin" class="w-3.5 h-3.5 text-gold"></i> Menetap di Madinah
+                        </div>
+                    </div>
+
+                    <!-- Bio Content -->
+                    <div class="lg:col-span-8">
+                        <p class="text-xs uppercase tracking-[0.26em] text-gold mb-3 font-medium">Biografi Narasumber Utama</p>
+                        <h2 class="font-serif text-3xl sm:text-5xl text-ivory mb-5 leading-tight">
+                            Ustadz Abdurrahman <span class="italic text-gold-light">Zahier, BBA</span>
+                        </h2>
+                        <p class="text-sm sm:text-base text-ivory/80 leading-relaxed mb-5">
+                            Beliau adalah seorang pengajar, pembicara kajian Islam, dan konsultan bisnis syariah yang saat ini menetap di Madinah. Melalui gaya dakwah yang tenang, reflektif, dan aplikatif, beliau menjembatani prinsip-prinsip syariat dengan tantangan nyata kehidupan generasi modern.
+                        </p>
+                        <p class="text-sm sm:text-base text-ivory/75 leading-relaxed mb-8">
+                            Setiap nasihatnya hangat dan menyentuh keresahan masa kini&mdash;seperti <em>overthinking</em>, kehampaan hati, keberkahan waktu, dan hakikat kelelahan&mdash;serta senantiasa berakar kuat pada Al-Qur&rsquo;an, Hadis, dan untaian hikmah para ulama seperti <strong class="text-gold-light font-medium">Imam Ibnul Qayyim Al-Jauziyah</strong>.
+                        </p>
+
+                        <!-- Official YouTube Channel CTA -->
+                        <div class="mb-8">
+                            <a href="https://www.youtube.com/@abdurrahmaanzahier" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-gold-dark via-gold to-gold-light text-obsidian font-semibold text-xs sm:text-sm uppercase tracking-[0.12em] hover:shadow-[0_0_28px_rgba(212,175,55,0.45)] transition-all duration-300 transform hover:-translate-y-0.5">
+                                <i data-lucide="youtube" class="w-4 h-4"></i>
+                                Kunjungi Channel YouTube Resmi (@abdurrahmaanzahier)
+                                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                            </a>
+                        </div>
+
+                        <!-- Stats -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6 border-t border-gold/20">
+                            <div class="p-4 rounded-2xl bg-obsidian/75 border border-gold/15">
+                                <p class="font-serif text-2xl sm:text-3xl text-gold-light">3 Seri</p>
+                                <p class="text-xs text-muted mt-1">Kajian Terkurasi</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-obsidian/75 border border-gold/15">
+                                <p class="font-serif text-2xl sm:text-3xl text-gold-light">19 Bab</p>
+                                <p class="text-xs text-muted mt-1">Pembelajaran Mendalam</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-obsidian/75 border border-gold/15">
+                                <p class="font-serif text-2xl sm:text-3xl text-gold-light">3 Dokumen</p>
+                                <p class="text-xs text-muted mt-1">PDF &amp; Word (.doc)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="gold-divider max-w-4xl mx-auto"></div>
+
+        <!-- 5. PUSTAKA CATATAN & UNDUH PDF / DOC SECTION -->
+        <section id="catatan" class="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="reveal text-center md:text-left md:flex items-end justify-between gap-6 mb-14">
+                <div>
+                    <p class="text-xs uppercase tracking-[0.26em] text-gold mb-3 font-medium">Pustaka Sumber Kajian</p>
+                    <h2 class="font-serif text-3xl sm:text-5xl text-ivory font-normal">
+                        Catatan Lengkap &amp; <span class="italic text-gold-light">PDF / DOC</span>
+                    </h2>
+                </div>
+                <p class="text-sm text-ivory/65 max-w-md leading-relaxed mt-4 md:mt-0">
+                    Pilih cara belajar ternyaman: baca langsung di layar, cetak/simpan sebagai PDF bergaya buku, atau unduh file Word (.doc) untuk diedit dan ditambahkan renungan pribadi.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-7">
+                <!-- Dokumen 1 -->
+                <article class="reveal group rounded-3xl overflow-hidden border border-gold/25 bg-charcoal/85 backdrop-blur-md hover:border-gold/60 transition-all duration-500 shadow-2xl shadow-black/60 flex flex-col">
+                    <!-- Custom CSS/SVG Poster Cover 1 -->
+                    <div class="relative aspect-video w-full overflow-hidden bg-[#0a0a0e] p-5 sm:p-6 flex flex-col justify-between border-b border-gold/20">
+                        <svg class="absolute inset-0 w-full h-full opacity-35 group-hover:scale-105 transition-transform duration-700" viewBox="0 0 640 360" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+                            <defs>
+                                <radialGradient id="glow1" cx="75%" cy="30%" r="60%">
+                                    <stop offset="0%" stop-color="#d4af37" stop-opacity="0.45"/>
+                                    <stop offset="100%" stop-color="#08080a" stop-opacity="0"/>
+                                </radialGradient>
+                                <linearGradient id="line1" x1="0" y1="0" x2="640" y2="360">
+                                    <stop offset="0%" stop-color="#f3e5ab" stop-opacity="0.5"/>
+                                    <stop offset="100%" stop-color="#d4af37" stop-opacity="0.05"/>
+                                </linearGradient>
+                            </defs>
+                            <rect width="640" height="360" fill="url(#glow1)"/>
+                            <circle cx="480" cy="140" r="110" stroke="url(#line1)" stroke-width="1"/>
+                            <circle cx="480" cy="140" r="160" stroke="url(#line1)" stroke-width="0.6" stroke-dasharray="4 6"/>
+                            <path d="M0 290 Q 220 200 420 260 T 640 190" stroke="url(#line1)" stroke-width="1.2" fill="none"/>
+                        </svg>
+                        <div class="relative z-10 flex items-center justify-between">
+                            <span class="px-2.5 py-1 rounded-full bg-obsidian/80 border border-gold/40 text-[10px] uppercase tracking-[0.18em] text-gold-light font-semibold">
+                                DOKUMEN 01
+                            </span>
+                            <span class="px-2.5 py-1 rounded-full bg-obsidian/80 border border-white/10 text-[10px] text-ivory/80 font-mono flex items-center gap-1">
+                                <i data-lucide="clock" class="w-3 h-3 text-gold"></i> 1j 20m
+                            </span>
+                        </div>
+                        <div class="relative z-10 my-auto py-2">
+                            <p class="font-cormorant italic text-gold-light/90 text-sm sm:text-base mb-1">SUARA BERKELAS #132</p>
+                            <h3 class="font-serif text-xl sm:text-2xl text-ivory leading-tight group-hover:text-gold-light transition-colors">
+                                Menemukan <span class="italic text-gold">Ketenangan</span> &amp; <span class="italic text-gold">Keberkahan</span>
+                            </h3>
+                        </div>
+                        <div class="relative z-10 flex items-center justify-between text-[11px] text-ivory/75">
+                            <span>Ust. Abdurrahman Zahier</span>
+                            <span class="text-gold font-semibold uppercase tracking-widest text-[10px]">7 Bab</span>
+                        </div>
+                    </div>
+
+                    <div class="p-6 flex flex-col gap-4 flex-1">
+                        <p class="text-xs sm:text-sm text-ivory/75 leading-relaxed">
+                            Panduan 7 bab tentang keberkahan waktu, tanda amal diterima, proses kurasi ujian, ruang hampa di hati, rezeki yang menenangkan, menjaga jarak dari orang toxic, dan menghadapi kebencian.
+                        </p>
+                        <div class="flex flex-col gap-2.5 mt-auto">
+                            <button onclick="openDocModal('seri1')" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-gradient-to-r from-gold-dark via-gold to-gold-light text-obsidian text-xs uppercase tracking-[0.14em] font-semibold hover:shadow-[0_0_24px_rgba(212,175,55,0.4)] transition-all">
+                                <i data-lucide="book-open" class="w-4 h-4"></i> Baca di Layar
+                            </button>
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <button onclick="downloadAsPDF('seri1')" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-full border border-rose-500/45 bg-rose-950/35 text-rose-200 hover:bg-rose-900/50 hover:border-gold/60 text-[10px] uppercase tracking-[0.1em] font-semibold transition-all">
+                                    <i data-lucide="file-text" class="w-3.5 h-3.5 text-rose-300"></i> PDF
+                                </button>
+                                <button onclick="downloadAsDoc('seri1')" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-full border border-emerald-500/40 bg-emerald-950/30 text-emerald-100 hover:bg-emerald-900/45 hover:border-emerald-400/70 text-[10px] uppercase tracking-[0.1em] font-semibold transition-all">
+                                    <i data-lucide="file-edit" class="w-3.5 h-3.5 text-emerald-300"></i> Editable (.doc)
+                                </button>
+                            </div>
+                            <a href="https://youtu.be/0V5VvlUjFYE" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full border border-white/15 text-ivory/75 hover:border-gold/40 hover:text-gold-light text-[11px] uppercase tracking-[0.14em] transition-all">
+                                <i data-lucide="play-circle" class="w-3.5 h-3.5 text-gold"></i> Tonton Video Asli
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Dokumen 2 -->
+                <article class="reveal group rounded-3xl overflow-hidden border border-gold/25 bg-charcoal/85 backdrop-blur-md hover:border-gold/60 transition-all duration-500 shadow-2xl shadow-black/60 flex flex-col" style="transition-delay: 80ms;">
+                    <!-- Custom CSS/SVG Poster Cover 2 -->
+                    <div class="relative aspect-video w-full overflow-hidden bg-[#0a0a0e] p-5 sm:p-6 flex flex-col justify-between border-b border-gold/20">
+                        <svg class="absolute inset-0 w-full h-full opacity-35 group-hover:scale-105 transition-transform duration-700" viewBox="0 0 640 360" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+                            <defs>
+                                <radialGradient id="glow2" cx="25%" cy="70%" r="65%">
+                                    <stop offset="0%" stop-color="#d4af37" stop-opacity="0.4"/>
+                                    <stop offset="100%" stop-color="#08080a" stop-opacity="0"/>
+                                </radialGradient>
+                                <linearGradient id="line2" x1="640" y1="0" x2="0" y2="360">
+                                    <stop offset="0%" stop-color="#f3e5ab" stop-opacity="0.5"/>
+                                    <stop offset="100%" stop-color="#d4af37" stop-opacity="0.05"/>
+                                </linearGradient>
+                            </defs>
+                            <rect width="640" height="360" fill="url(#glow2)"/>
+                            <polygon points="480,70 570,225 390,225" stroke="url(#line2)" stroke-width="1" fill="none"/>
+                            <polygon points="480,100 545,212 415,212" stroke="url(#line2)" stroke-width="0.6" stroke-dasharray="3 5" fill="none"/>
+                            <path d="M0 120 C 180 180, 320 40, 640 200" stroke="url(#line2)" stroke-width="1.2" fill="none"/>
+                        </svg>
+                        <div class="relative z-10 flex items-center justify-between">
+                            <span class="px-2.5 py-1 rounded-full bg-obsidian/80 border border-gold/40 text-[10px] uppercase tracking-[0.18em] text-gold-light font-semibold">
+                                DOKUMEN 02
+                            </span>
+                            <span class="px-2.5 py-1 rounded-full bg-obsidian/80 border border-white/10 text-[10px] text-ivory/80 font-mono flex items-center gap-1">
+                                <i data-lucide="clock" class="w-3 h-3 text-gold"></i> 53m
+                            </span>
+                        </div>
+                        <div class="relative z-10 my-auto py-2">
+                            <p class="font-cormorant italic text-gold-light/90 text-sm sm:text-base mb-1">Hakikat Kelelahan</p>
+                            <h3 class="font-serif text-xl sm:text-2xl text-ivory leading-tight group-hover:text-gold-light transition-colors">
+                                Kenapa Kita Selalu Merasa <span class="italic text-gold">Lelah?</span>
+                            </h3>
+                        </div>
+                        <div class="relative z-10 flex items-center justify-between text-[11px] text-ivory/75">
+                            <span>Ust. Abdurrahman Zahier</span>
+                            <span class="text-gold font-semibold uppercase tracking-widest text-[10px]">6 Bab</span>
+                        </div>
+                    </div>
+
+                    <div class="p-6 flex flex-col gap-4 flex-1">
+                        <p class="text-xs sm:text-sm text-ivory/75 leading-relaxed">
+                            Panduan 6 bab tentang desain dunia yang melelahkan, arah meletakkan lelah, nilai dunia tak setara sayap nyamuk, beban dosa, istirahat sejati di surga, dan sabar mengingatkan anak salat.
+                        </p>
+                        <div class="flex flex-col gap-2.5 mt-auto">
+                            <button onclick="openDocModal('seri2')" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-gradient-to-r from-gold-dark via-gold to-gold-light text-obsidian text-xs uppercase tracking-[0.14em] font-semibold hover:shadow-[0_0_24px_rgba(212,175,55,0.4)] transition-all">
+                                <i data-lucide="book-open" class="w-4 h-4"></i> Baca di Layar
+                            </button>
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <button onclick="downloadAsPDF('seri2')" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-full border border-rose-500/45 bg-rose-950/35 text-rose-200 hover:bg-rose-900/50 hover:border-gold/60 text-[10px] uppercase tracking-[0.1em] font-semibold transition-all">
+                                    <i data-lucide="file-text" class="w-3.5 h-3.5 text-rose-300"></i> PDF
+                                </button>
+                                <button onclick="downloadAsDoc('seri2')" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-full border border-emerald-500/40 bg-emerald-950/30 text-emerald-100 hover:bg-emerald-900/45 hover:border-emerald-400/70 text-[10px] uppercase tracking-[0.1em] font-semibold transition-all">
+                                    <i data-lucide="file-edit" class="w-3.5 h-3.5 text-emerald-300"></i> Editable (.doc)
+                                </button>
+                            </div>
+                            <a href="https://youtu.be/vSKGmUg3s2I" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full border border-white/15 text-ivory/75 hover:border-gold/40 hover:text-gold-light text-[11px] uppercase tracking-[0.14em] transition-all">
+                                <i data-lucide="play-circle" class="w-3.5 h-3.5 text-gold"></i> Tonton Video Asli
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Dokumen 3 (BARU — Fitya Room Ep.18) -->
+                <article class="reveal group rounded-3xl overflow-hidden border border-gold/35 bg-charcoal/85 backdrop-blur-md hover:border-gold/70 transition-all duration-500 shadow-2xl shadow-black/60 flex flex-col" style="transition-delay: 160ms;">
+                    <!-- Custom CSS/SVG Poster Cover 3 -->
+                    <div class="relative aspect-video w-full overflow-hidden bg-[#0a0a0e] p-5 sm:p-6 flex flex-col justify-between border-b border-gold/20">
+                        <svg class="absolute inset-0 w-full h-full opacity-40 group-hover:scale-105 transition-transform duration-700" viewBox="0 0 640 360" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+                            <defs>
+                                <radialGradient id="glow3" cx="50%" cy="45%" r="55%">
+                                    <stop offset="0%" stop-color="#f3e5ab" stop-opacity="0.38"/>
+                                    <stop offset="55%" stop-color="#d4af37" stop-opacity="0.14"/>
+                                    <stop offset="100%" stop-color="#08080a" stop-opacity="0"/>
+                                </radialGradient>
+                                <linearGradient id="line3" x1="0" y1="360" x2="640" y2="0">
+                                    <stop offset="0%" stop-color="#9c7c1a" stop-opacity="0.25"/>
+                                    <stop offset="50%" stop-color="#f3e5ab" stop-opacity="0.55"/>
+                                    <stop offset="100%" stop-color="#d4af37" stop-opacity="0.1"/>
+                                </linearGradient>
+                            </defs>
+                            <rect width="640" height="360" fill="url(#glow3)"/>
+                            <rect x="405" y="65" width="165" height="230" rx="82" stroke="url(#line3)" stroke-width="1" fill="none"/>
+                            <rect x="428" y="88" width="119" height="184" rx="59" stroke="url(#line3)" stroke-width="0.6" stroke-dasharray="5 5" fill="none"/>
+                            <path d="M0 240 Q 160 120 320 220 T 640 130" stroke="url(#line3)" stroke-width="1.2" fill="none"/>
+                        </svg>
+                        <div class="relative z-10 flex items-center justify-between">
+                            <span class="px-2.5 py-1 rounded-full bg-gold/20 border border-gold/55 text-[10px] uppercase tracking-[0.18em] text-gold-light font-semibold">
+                                DOKUMEN 03 &bull; BARU
+                            </span>
+                            <span class="px-2.5 py-1 rounded-full bg-obsidian/80 border border-white/10 text-[10px] text-ivory/80 font-mono flex items-center gap-1">
+                                <i data-lucide="clock" class="w-3 h-3 text-gold"></i> 25m
+                            </span>
+                        </div>
+                        <div class="relative z-10 my-auto py-2">
+                            <p class="font-cormorant italic text-gold-light/90 text-sm sm:text-base mb-1">Fitya Room Ep.18</p>
+                            <h3 class="font-serif text-xl sm:text-2xl text-ivory leading-tight group-hover:text-gold-light transition-colors">
+                                Hidup Terus Berjalan, Tapi Hati Terasa <span class="italic text-gold">Kosong</span>
+                            </h3>
+                        </div>
+                        <div class="relative z-10 flex items-center justify-between text-[11px] text-ivory/75">
+                            <span>Ust. Abdurrahman Zahier</span>
+                            <span class="text-gold font-semibold uppercase tracking-widest text-[10px]">6 Bab</span>
+                        </div>
+                    </div>
+
+                    <div class="p-6 flex flex-col gap-4 flex-1">
+                        <p class="text-xs sm:text-sm text-ivory/75 leading-relaxed">
+                            Panduan 6 bab tentang melibatkan hati saat beribadah, rahasia doa &amp; kafarat, bahaya futur, ketenangan vs kenyamanan fisik, iman sebelum teknis syariat, dan pulang menuju Allah (Fafirru Ilallah).
+                        </p>
+                        <div class="flex flex-col gap-2.5 mt-auto">
+                            <button onclick="openDocModal('seri3')" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-gradient-to-r from-gold-dark via-gold to-gold-light text-obsidian text-xs uppercase tracking-[0.14em] font-semibold hover:shadow-[0_0_24px_rgba(212,175,55,0.4)] transition-all">
+                                <i data-lucide="book-open" class="w-4 h-4"></i> Baca di Layar
+                            </button>
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <button onclick="downloadAsPDF('seri3')" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-full border border-rose-500/45 bg-rose-950/35 text-rose-200 hover:bg-rose-900/50 hover:border-gold/60 text-[10px] uppercase tracking-[0.1em] font-semibold transition-all">
+                                    <i data-lucide="file-text" class="w-3.5 h-3.5 text-rose-300"></i> PDF
+                                </button>
+                                <button onclick="downloadAsDoc('seri3')" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-full border border-emerald-500/40 bg-emerald-950/30 text-emerald-100 hover:bg-emerald-900/45 hover:border-emerald-400/70 text-[10px] uppercase tracking-[0.1em] font-semibold transition-all">
+                                    <i data-lucide="file-edit" class="w-3.5 h-3.5 text-emerald-300"></i> Editable (.doc)
+                                </button>
+                            </div>
+                            <a href="https://youtu.be/sDjS6xrlIqU" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full border border-white/15 text-ivory/75 hover:border-gold/40 hover:text-gold-light text-[11px] uppercase tracking-[0.14em] transition-all">
+                                <i data-lucide="play-circle" class="w-3.5 h-3.5 text-gold"></i> Tonton Video Asli
+                            </a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Featured Official YouTube Channel Banner -->
+            <div class="reveal mt-10 luxury-card rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 border-gold/35 bg-gradient-to-r from-charcoal/95 via-obsidian to-charcoal/95 relative overflow-hidden">
+                <div class="absolute -right-12 -top-12 w-48 h-48 rounded-full bg-gold/15 blur-3xl pointer-events-none"></div>
+                <div class="flex flex-col sm:flex-row items-center text-center sm:text-left gap-5 relative z-10">
+                    <div class="w-14 h-14 rounded-2xl border border-gold/50 bg-obsidian flex items-center justify-center text-gold shrink-0 shadow-[0_0_24px_rgba(212,175,55,0.2)]">
+                        <i data-lucide="youtube" class="w-7 h-7"></i>
+                    </div>
+                    <div>
+                        <p class="text-[10px] uppercase tracking-[0.24em] text-gold font-semibold mb-1">Channel Resmi Narasumber</p>
+                        <h3 class="font-serif text-xl sm:text-2xl text-ivory mb-1">Ustadz Abdurrahman Zahier &bull; <span class="italic text-gold-light">@abdurrahmaanzahier</span></h3>
+                        <p class="text-xs sm:text-sm text-ivory/70 max-w-xl">
+                            Simak arsip kajian terbaru, nasihat pendek, dan seri pembelajaran lainnya langsung dari kanal YouTube resmi beliau.
+                        </p>
+                    </div>
+                </div>
+                <a href="https://www.youtube.com/@abdurrahmaanzahier" target="_blank" rel="noopener noreferrer" class="relative z-10 w-full md:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full border border-gold/45 bg-gold/15 text-gold-light hover:bg-gradient-to-r hover:from-gold-dark hover:via-gold hover:to-gold-light hover:text-obsidian text-xs uppercase tracking-[0.14em] font-semibold transition-all duration-300 shrink-0">
+                    <i data-lucide="play-circle" class="w-4 h-4"></i>
+                    Buka Channel Resmi
+                </a>
+            </div>
+        </section>
+
+        <!-- 6. GOLDEN QUOTES MARQUEE -->
+        <section id="kutipan" class="py-20 border-y border-gold/15 bg-charcoal/45 backdrop-blur-sm overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-10 text-center reveal">
+                <p class="text-[11px] uppercase tracking-[0.28em] text-gold mb-2">Mutiara Hikmah</p>
+                <h2 class="font-serif text-2xl sm:text-4xl text-ivory">Kutipan Emas dari <span class="italic text-gold-light">Ketiga Kajian</span></h2>
+            </div>
+
+            <div class="marquee-container relative w-full overflow-hidden py-4">
+                <div class="absolute inset-y-0 left-0 w-16 sm:w-32 bg-gradient-to-r from-obsidian to-transparent z-10 pointer-events-none"></div>
+                <div class="absolute inset-y-0 right-0 w-16 sm:w-32 bg-gradient-to-l from-obsidian to-transparent z-10 pointer-events-none"></div>
+
+                <div class="animate-marquee flex gap-6 px-3" id="marquee-track">
+                    <!-- Populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. KURIKULUM 19 BAB PEMBELAJARAN INTERAKTIF -->
+        <section id="kurikulum" class="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <p class="text-xs uppercase tracking-[0.26em] text-gold mb-3 font-medium">Kurikulum Lengkap</p>
+                    <h2 class="font-serif text-3xl sm:text-5xl text-ivory font-normal">
+                        19 Bab <span class="italic text-gold-light">Pencerahan</span>
+                    </h2>
+                </div>
+                <p class="text-sm text-ivory/65 max-w-md leading-relaxed">
+                    Klik setiap kartu untuk membuka pendalaman materi, kutipan emas, sorotan dalil, langkah aksi nyata, serta tautan langsung ke menit video aslinya.
+                </p>
+            </div>
+
+            <!-- Filter Tabs -->
+            <div class="reveal flex flex-wrap items-center gap-3 mb-8" id="filter-tabs">
+                <button onclick="setFilter('all')" data-filter="all" class="filter-tab active px-5 py-2.5 rounded-full text-xs uppercase tracking-[0.12em]">
+                    Semua (19 Bab)
+                </button>
+                <button onclick="setFilter('seri1')" data-filter="seri1" class="filter-tab px-5 py-2.5 rounded-full text-xs uppercase tracking-[0.12em]">
+                    Seri #1: Suara Berkelas #132 (7 Bab)
+                </button>
+                <button onclick="setFilter('seri2')" data-filter="seri2" class="filter-tab px-5 py-2.5 rounded-full text-xs uppercase tracking-[0.12em]">
+                    Seri #2: Hakikat Kelelahan (6 Bab)
+                </button>
+                <button onclick="setFilter('seri3')" data-filter="seri3" class="filter-tab px-5 py-2.5 rounded-full text-xs uppercase tracking-[0.12em]">
+                    Seri #3: Fitya Room Ep.18 (6 Bab)
+                </button>
+            </div>
+
+            <!-- Progress Bar Panel -->
+            <div class="reveal mb-12 p-5 sm:p-6 rounded-2xl bg-charcoal/85 border border-gold/20 backdrop-blur-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div class="w-full sm:w-2/3">
+                    <div class="flex items-center justify-between text-xs mb-2.5">
+                        <span class="uppercase tracking-[0.18em] text-gold-light font-medium">Perjalanan Belajar Anda</span>
+                        <span id="panel-progress-label" class="text-ivory/85 font-medium">0 dari 19 Bab selesai (0%)</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-obsidian rounded-full overflow-hidden border border-white/5">
+                        <div id="panel-progress-bar" class="h-full bg-gradient-to-r from-gold-dark via-gold to-gold-light w-0 transition-all duration-700 rounded-full shadow-[0_0_12px_rgba(212,175,55,0.6)]"></div>
+                    </div>
+                </div>
+                <button onclick="resetProgress()" class="text-[11px] uppercase tracking-[0.16em] text-muted hover:text-gold-light transition-colors flex items-center gap-1.5 px-3.5 py-2 rounded-lg hover:bg-white/5">
+                    <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset Progres
+                </button>
+            </div>
+
+            <!-- Chapter Grid -->
+            <div id="chapters-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7">
+                <!-- Populated by JavaScript -->
+            </div>
+        </section>
+
+        <div class="gold-divider max-w-4xl mx-auto"></div>
+
+        <!-- 8. INTERACTIVE SELF-REFLECTION QUIZ ("CERMIN HATI") -->
+        <section id="refleksi" class="py-24 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
+            <div class="reveal text-center mb-12">
+                <p class="text-xs uppercase tracking-[0.26em] text-gold mb-3 font-medium">Refleksi Diri Interaktif</p>
+                <h2 class="font-serif text-3xl sm:text-5xl text-ivory mb-4">
+                    Cermin <span class="italic text-gold-light">Hati</span>
+                </h2>
+                <p class="text-sm text-ivory/70 max-w-xl mx-auto leading-relaxed">
+                    Evaluasi singkat kondisi waktu, beban hati, dan kualitas kedekatanmu dengan Allah berdasarkan 19 bab pembelajaran dari Ustadz Abdurrahman Zahier, BBA.
+                </p>
+            </div>
+
+            <div class="reveal rounded-3xl bg-charcoal/90 border border-gold/25 p-6 sm:p-10 shadow-2xl shadow-black/60 backdrop-blur-xl">
+                <div id="quiz-container" class="space-y-8">
+                    <!-- Populated by JavaScript -->
+                </div>
+
+                <div class="mt-10 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <p class="text-xs text-muted italic">Pilih jawaban yang paling jujur menggambarkan kondisi Anda saat ini.</p>
+                    <button onclick="evaluateReflection()" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-gradient-to-r from-gold-dark via-gold to-gold-light text-obsidian font-semibold text-xs uppercase tracking-[0.16em] hover:shadow-[0_0_25px_rgba(212,175,55,0.4)] transition-all">
+                        Lihat Hasil Cermin Hati
+                    </button>
+                </div>
+
+                <div id="quiz-result" class="hidden mt-8 p-6 sm:p-8 rounded-2xl bg-obsidian/90 border border-gold/40 text-center">
+                    <div class="w-12 h-12 rounded-full bg-gold/15 border border-gold/40 flex items-center justify-center mx-auto mb-4 text-gold">
+                        <i data-lucide="sparkles" class="w-6 h-6"></i>
+                    </div>
+                    <h3 id="result-title" class="font-serif text-2xl sm:text-3xl text-gold-light mb-3"></h3>
+                    <p id="result-desc" class="text-sm text-ivory/80 leading-relaxed max-w-xl mx-auto mb-5"></p>
+                    <p id="result-advice" class="text-xs sm:text-sm italic font-serif text-gold border-t border-gold/20 pt-4 max-w-lg mx-auto"></p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 9. MINIMALIST FOOTER -->
+    <footer class="relative z-10 border-t border-gold/15 bg-obsidian py-12 px-4 sm:px-6 lg:px-8 no-print">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+            <div>
+                <p class="font-serif text-lg text-gold-light mb-1">BARAKAH SPACE &mdash; Platform Pembelajaran Islam Modern</p>
+                <p class="text-xs text-muted">Menghimpun intisari 3 kajian Ustadz Abdurrahman Zahier, BBA &bull; 19 Bab Lengkap.</p>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-5 text-xs text-ivory/75">
+                <a href="https://www.youtube.com/@abdurrahmaanzahier" target="_blank" rel="noopener noreferrer" class="hover:text-gold-light text-gold transition-colors flex items-center gap-1.5 font-medium">
+                    <i data-lucide="youtube" class="w-4 h-4"></i> @abdurrahmaanzahier
+                </a>
+                <a href="https://youtu.be/0V5VvlUjFYE" target="_blank" rel="noopener noreferrer" class="hover:text-gold transition-colors flex items-center gap-1.5">
+                    <i data-lucide="youtube" class="w-4 h-4 text-gold"></i> Suara Berkelas #132
+                </a>
+                <a href="https://youtu.be/vSKGmUg3s2I" target="_blank" rel="noopener noreferrer" class="hover:text-gold transition-colors flex items-center gap-1.5">
+                    <i data-lucide="youtube" class="w-4 h-4 text-gold"></i> Hakikat Kelelahan
+                </a>
+                <a href="https://youtu.be/sDjS6xrlIqU" target="_blank" rel="noopener noreferrer" class="hover:text-gold transition-colors flex items-center gap-1.5">
+                    <i data-lucide="youtube" class="w-4 h-4 text-gold"></i> Fitya Room Ep.18
+                </a>
+                <a href="#hero" class="hover:text-gold transition-colors flex items-center gap-1.5">
+                    <i data-lucide="arrow-up" class="w-4 h-4"></i> Atas
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- CHAPTER DEEP-DIVE MODAL -->
+    <div id="chapter-modal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-md no-print" onclick="closeModal(event)">
+        <div class="modal-panel relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl bg-charcoal border border-gold/35 shadow-[0_25px_75px_rgba(0,0,0,0.9)]" onclick="event.stopPropagation()">
+            <button onclick="closeModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-obsidian/90 border border-white/15 flex items-center justify-center text-ivory/70 hover:text-gold hover:border-gold/50 transition-colors z-10">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+
+            <div class="p-6 sm:p-10">
+                <div class="flex flex-wrap items-center gap-2.5 mb-4">
+                    <span id="modal-series" class="px-2.5 py-0.5 rounded-full bg-gold/15 border border-gold/30 text-[10px] uppercase tracking-[0.18em] text-gold-light font-semibold"></span>
+                    <span id="modal-num" class="text-xs uppercase tracking-[0.2em] text-gold font-semibold"></span>
+                    <span class="w-1 h-1 rounded-full bg-gold/40"></span>
+                    <span class="text-xs text-muted flex items-center gap-1 font-mono">
+                        <i data-lucide="clock" class="w-3.5 h-3.5 text-gold"></i> <span id="modal-time"></span>
+                    </span>
+                </div>
+
+                <h3 id="modal-title" class="font-serif text-2xl sm:text-4xl text-ivory leading-tight mb-5"></h3>
+
+                <blockquote class="border-l-2 border-gold pl-5 py-2 my-6 bg-gold/5 rounded-r-xl">
+                    <p id="modal-quote" class="font-serif italic text-lg sm:text-xl text-gold-light leading-relaxed"></p>
+                </blockquote>
+
+                <div class="space-y-4 mt-7">
+                    <h4 class="text-xs uppercase tracking-[0.2em] text-gold font-semibold">Uraian Materi Mendalam</h4>
+                    <ul id="modal-points" class="space-y-3 text-sm sm:text-base text-ivory/85 leading-relaxed"></ul>
+                </div>
+
+                <div class="mt-6 p-4 rounded-xl bg-obsidian/80 border border-gold/20">
+                    <p class="text-[11px] uppercase tracking-[0.2em] text-gold font-semibold mb-1.5 flex items-center gap-1.5">
+                        <i data-lucide="scroll-text" class="w-3.5 h-3.5"></i> Sorotan Dalil &amp; Kaidah
+                    </p>
+                    <p id="modal-dalil" class="text-xs sm:text-sm text-ivory/85 italic leading-relaxed"></p>
+                </div>
+
+                <div class="mt-6">
+                    <h4 class="text-xs uppercase tracking-[0.2em] text-gold font-semibold mb-3 flex items-center gap-1.5">
+                        <i data-lucide="compass" class="w-3.5 h-3.5"></i> Langkah Aksi Nyata
+                    </h4>
+                    <ul id="modal-actions" class="space-y-2 text-xs sm:text-sm text-ivory/80 leading-relaxed"></ul>
+                </div>
+
+                <div class="mt-9 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <button id="modal-complete-btn" onclick="toggleCompleteFromModal()" class="w-full sm:w-auto px-6 py-3 rounded-full text-xs uppercase tracking-[0.15em] font-semibold transition-all flex items-center justify-center gap-2"></button>
+                    <a id="modal-youtube-link" href="#" target="_blank" rel="noopener noreferrer" class="text-xs text-gold-light hover:text-gold transition-colors flex items-center gap-1.5 font-medium">
+                        <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Buka Menit <span id="modal-link-time"></span> di YouTube
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FULL STUDY DOCUMENT READER & PRINTABLE PDF MODAL -->
+    <div id="doc-modal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/85 backdrop-blur-md" onclick="closeDocModal(event)">
+        <div class="modal-panel relative w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-3xl bg-charcoal border border-gold/35 shadow-[0_25px_75px_rgba(0,0,0,0.9)]" onclick="event.stopPropagation()">
+            <!-- Top Action Bar (hidden when printing) -->
+            <div class="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-3 px-6 sm:px-10 py-4 bg-obsidian/95 backdrop-blur-md border-b border-gold/20 no-print">
+                <span id="doc-badge" class="text-[11px] uppercase tracking-[0.2em] text-gold font-semibold"></span>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button id="doc-pdf-btn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-rose-500/45 bg-rose-950/45 text-rose-100 hover:bg-rose-900/60 text-[11px] uppercase tracking-[0.12em] font-semibold transition-all">
+                        <i data-lucide="file-text" class="w-3.5 h-3.5 text-rose-300"></i> Download PDF
+                    </button>
+                    <button id="doc-download-btn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-emerald-500/45 bg-emerald-950/40 text-emerald-100 hover:bg-emerald-900/55 text-[11px] uppercase tracking-[0.12em] font-semibold transition-all">
+                        <i data-lucide="file-edit" class="w-3.5 h-3.5 text-emerald-300"></i> Editable (.doc)
+                    </button>
+                    <button onclick="closeDocModal()" class="w-8 h-8 rounded-full bg-charcoal border border-white/15 flex items-center justify-center text-ivory/70 hover:text-gold hover:border-gold/50 transition-colors ml-1">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Printable Document Body -->
+            <div class="p-6 sm:p-12 space-y-8" id="doc-content">
+                <!-- Populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] px-5 py-3.5 rounded-2xl bg-obsidian/95 border border-gold/45 text-ivory text-xs sm:text-sm shadow-[0_12px_40px_rgba(0,0,0,0.85)] backdrop-blur-xl flex items-center gap-3 opacity-0 pointer-events-none translate-y-4 transition-all duration-300 no-print max-w-[92vw]">
+        <i data-lucide="info" class="w-4 h-4 text-gold shrink-0"></i>
+        <span id="toast-message"></span>
+    </div>
+
+    <script>
+        // Data 19 Bab Pembelajaran dari 3 Video Ustadz Abdurrahman Zahier, BBA
+        const chapters = [
+            // SERI #1 — SUARA BERKELAS #132 (7 Bab)
+            {
+                id: 1,
+                series: 'seri1',
+                seriesLabel: 'Seri #1 • Suara Berkelas #132',
+                title: 'Tanda Tercabutnya Keberkahan Waktu',
+                timestamp: '03:02',
+                seconds: 182,
+                icon: 'hourglass',
+                summary: 'Mengapa hari terasa sangat cepat, membuat kita lelah mendayung namun tetap merasa kosong dan tak berprogres.',
+                quote: 'Waktu lebih berharga dari uang. Uang yang hilang masih bisa dicari, namun waktu yang lewat tanpa keberkahan tak akan pernah kembali.',
+                points: [
+                    '<strong>Analogi Perahu Bocor:</strong> Kita sibuk mendayung sekuat tenaga (<em>busy</em>), tetapi perahu tidak maju karena bocor—capek fisik, kosong hasil.',
+                    '<strong>Sibuk vs Produktif:</strong> Banyak aktivitas harian kita hanya menghabiskan energi tanpa memberi nilai bagi akhirat maupun kualitas hidup.',
+                    '<strong>Navigasi Hati (Ibnu Qayyim):</strong> Dosa-dosa yang dibiarkan menumpuk dapat mencabut keberkahan waktu dan mengaburkan arah kompas hati.'
+                ],
+                dalil: 'Ibnu Qayyim rahimahullah menjelaskan bahwa di antara hukuman dosa adalah dicabutnya keberkahan dari umur dan waktu seorang hamba.',
+                actions: [
+                    'Evaluasi 3 aktivitas paling menyita waktu minggu ini yang tidak memberi manfaat nyata.',
+                    'Mulai setiap pagi dengan niat yang jelas dan kurangi distraksi sebelum menuntaskan kewajiban utama.'
+                ]
+            },
+            {
+                id: 2,
+                series: 'seri1',
+                seriesLabel: 'Seri #1 • Suara Berkelas #132',
+                title: 'Tanda-Tanda Ibadah yang Diterima',
+                timestamp: '12:06',
+                seconds: 726,
+                icon: 'sparkles',
+                summary: 'Kebaikan memiliki circle tersendiri. Satu amal yang diterima akan memanggil amal kebaikan lainnya.',
+                quote: 'Satu amal kebaikan yang diterima akan memanggil saudara-saudara kebaikan lainnya untuk datang.',
+                points: [
+                    '<strong>Circle Amal Kebaikan:</strong> Tanda diterimanya amal bukanlah perasaan bangga, melainkan terbukanya pintu untuk konsisten pada amal berikutnya.',
+                    '<strong>Hati Lebih Sensitif terhadap Dosa:</strong> Dosa kecil pun terasa berat di dada, seakan sedang duduk di bawah gunung yang siap runtuh.',
+                    '<strong>Merasa Heran pada Dosa Masa Lalu:</strong> Muncul rasa jijik dan syukur mengapa dahulu pernah dengan mudah melakukan kemaksiatan tersebut.'
+                ],
+                dalil: 'Kaidah ulama: "Di antara balasan kebaikan adalah dimudahkannya kebaikan setelahnya."',
+                actions: [
+                    'Jaga konsistensi satu amal kecil setiap hari daripada amal besar yang cepat padam.',
+                    'Segera istighfar ketika hati mulai merasa biasa saja terhadap kelalaian kecil.'
+                ]
+            },
+            {
+                id: 3,
+                series: 'seri1',
+                seriesLabel: 'Seri #1 • Suara Berkelas #132',
+                title: 'Hidup Sebagai Proses Kurasi & Ujian',
+                timestamp: '18:21',
+                seconds: 1101,
+                icon: 'gem',
+                summary: 'Ujian bukan untuk menjatuhkan, melainkan proses kurasi Allah agar kita layak naik ke level kehidupan berikutnya.',
+                quote: 'Jika hari ini engkau sedang diuji, artinya engkau dianggap memenuhi syarat oleh Allah untuk naik kelas.',
+                points: [
+                    '<strong>Ujian untuk Naik Level:</strong> Sebagaimana sekolah memiliki ujian sebelum kenaikan kelas, Allah menguji hamba untuk memvalidasi kapasitas iman.',
+                    '<strong>Tanah Subur vs Batu:</strong> Air hujan yang sama menumbuhkan kehidupan di tanah subur, dan menempa batu keras menjadi permata berharga.',
+                    '<strong>Fit All Requirements:</strong> Allah tidak akan menimpakan suatu ujian kecuali Dia tahu hamba tersebut mampu menanggung dan melewatinya.'
+                ],
+                dalil: 'QS. Al-Baqarah: 286 — "Allah tidak membebani seseorang melainkan sesuai dengan kesanggupannya."',
+                actions: [
+                    'Ubah kalimat "Mengapa aku?" menjadi "Pelajaran dan level apa yang sedang Allah siapkan untukku?".',
+                    'Bersabar di fase proses tanpa terburu-buru menyerah.'
+                ]
+            },
+            {
+                id: 4,
+                series: 'seri1',
+                seriesLabel: 'Seri #1 • Suara Berkelas #132',
+                title: 'Ruang Hampa (Emptiness) dalam Hati',
+                timestamp: '22:42',
+                seconds: 1362,
+                icon: 'heart-handshake',
+                summary: 'Kenikmatan dunia tidak pernah mampu mengisi kekosongan di dalam hati karena yang sakit adalah jiwanya, bukan fisiknya.',
+                quote: 'Kita sering memanjakan mata, telinga, dan perut—padahal yang sedang sakit adalah sang pemimpinnya: hati.',
+                points: [
+                    '<strong>Keterbatasan Dunia:</strong> Uang, jabatan, hiburan, dan validasi manusia hanya memberi efek penenang sementara, bukan penyembuh sejati.',
+                    '<strong>Yang Sakit Hatinya:</strong> Mengobati lelahnya hati dengan hiburan fisik semata hanya menunda rasa kosong.',
+                    '<strong>Mengenal Diri &amp; Pencipta:</strong> Ruang hampa itu hanya akan terisi penuh ketika hati terhubung dan mengenal Sang Pencipta.'
+                ],
+                dalil: 'QS. Ar-Ra’d: 28 — "Ingatlah, hanya dengan mengingat Allah hati menjadi tenteram."',
+                actions: [
+                    'Luangkan waktu hening setiap hari untuk berdzikir dan membaca Al-Qur’an dengan tadabbur.',
+                    'Bedakan antara kebutuhan tubuh untuk istirahat dan kebutuhan jiwa untuk kembali kepada Allah.'
+                ]
+            },
+            {
+                id: 5,
+                series: 'seri1',
+                seriesLabel: 'Seri #1 • Suara Berkelas #132',
+                title: 'Konsep Rezeki yang Menenangkan',
+                timestamp: '45:39',
+                seconds: 2739,
+                icon: 'feather',
+                summary: 'Rezeki sudah dijamin di langit dan tak bisa diputus manusia. Bahkan kemudahan beribadah adalah rezeki terbesar.',
+                quote: 'Dahulu aku salat dhuha agar rezekiku lancar; setelah belajar, ternyata salat dhuha itu sendiri adalah rezeki yang jauh lebih besar.',
+                points: [
+                    '<strong>Dijamin di Langit:</strong> Rezeki tidak bergantung pada atasan, klien, atau relasi; tidak ada manusia yang bisa memutus jatah rezeki kita.',
+                    '<strong>Analogi Burung Tawakal:</strong> Burung keluar sarang dalam keadaan lapar di pagi hari dan pulang kenyang di sore hari tanpa tabungan.',
+                    '<strong>Rezeki = Fasilitas yang Dinikmati:</strong> Rezeki sejati adalah apa yang benar-benar kita rasakan manfaatnya dan menguatkan ketaatan.'
+                ],
+                dalil: 'QS. Adz-Dzariyat: 22 — "Dan di langit terdapat (sebab-sebab) rezekimu dan apa yang dijanjikan kepadamu."',
+                actions: [
+                    'Lakukan ikhtiar terbaik secara profesional, lalu lepaskan rasa cemas terhadap hasil kepada Allah.',
+                    'Syukuri nikmat sehat, waktu luang, dan kemudahan beribadah sebagai rezeki tertinggi.'
+                ]
+            },
+            {
+                id: 6,
+                series: 'seri1',
+                seriesLabel: 'Seri #1 • Suara Berkelas #132',
+                title: 'Menjaga Jarak dengan Orang Toxic',
+                timestamp: '57:31',
+                seconds: 3451,
+                icon: 'wind',
+                summary: 'Seni hajrun jamil: menjaga jarak secara elegan tanpa kebencian, dengan batas mendiamkan maksimal 3 hari.',
+                quote: 'Seperti pepohonan dan kincir angin yang butuh jarak agar tetap tumbuh dan berfungsi, terkadang manusia pun butuh ruang.',
+                points: [
+                    '<strong>Hajrun Jamil:</strong> Menjaga jarak dengan cara yang baik, berkelas, dan terhormat—tanpa mencela atau menyebarkan keburukan.',
+                    '<strong>Analogi Pohon &amp; Kincir Angin:</strong> Jarak yang tepat bukan bentuk kebencian, melainkan upaya agar tidak saling merusak.',
+                    '<strong>Batas 3 Hari (72 Jam):</strong> Aturan syariat agar tidak saling mendiamkan melebihi tiga hari demi mencegah dendam yang mengakar.'
+                ],
+                dalil: 'QS. Al-Muzzammil: 10 — "Dan bersabarlah terhadap apa yang mereka ucapkan dan jauhilah mereka dengan cara yang baik (hajran jamilaa)."',
+                actions: [
+                    'Tetapkan batasan sehat pada interaksi yang terus menguras kesehatan mental dan iman.',
+                    'Tetap jaga adab dan doa kebaikan meskipun memilih berjarak.'
+                ]
+            },
+            {
+                id: 7,
+                series: 'seri1',
+                seriesLabel: 'Seri #1 • Suara Berkelas #132',
+                title: 'Menghadapi Intimidasi & Kebencian',
+                timestamp: '01:09:00',
+                seconds: 4140,
+                icon: 'shield-check',
+                summary: 'Intimidasi seperti angin kencang. Fokus mengokohkan akar karena Allah menanyakan respon kita, bukan sikap orang lain.',
+                quote: 'Yang ditanya Allah kelak adalah sikap dan respon kita, bukan bagaimana sikap orang lain kepada kita.',
+                points: [
+                    '<strong>Analogi Angin Kencang:</strong> Kita tidak dapat menghentikan angin kebencian atau intimidasi; tugas kita adalah mengokohkan akar prinsip.',
+                    '<strong>Filter Ruang Hati:</strong> Tidak semua komentar, sindiran, atau kebencian layak mendapatkan tiket masuk ke dalam hati dan pikiran.',
+                    '<strong>Tanggung Jawab Respon:</strong> Kita tak bisa mengontrol lisan orang lain, tapi kita memegang kendali penuh atas reaksi kita sendiri.'
+                ],
+                dalil: 'Kaidah akhlak Islam: Balaslah keburukan dengan sikap yang lebih baik agar permusuhan melunak.',
+                actions: [
+                    'Beri jeda sebelum merespons ucapan yang memancing emosi.',
+                    'Fokus pada kualitas diri dan perbaikan hubungan dengan Allah dibanding membalas kebencian.'
+                ]
+            },
+            // SERI #2 — HAKIKAT KELELAHAN (6 Bab)
+            {
+                id: 8,
+                series: 'seri2',
+                seriesLabel: 'Seri #2 • Hakikat Kelelahan',
+                title: 'Desain Dunia yang Melelahkan',
+                timestamp: '00:00',
+                seconds: 0,
+                icon: 'compass',
+                summary: 'Dunia memang sengaja didesain melelahkan bagi setiap manusia—baik kaya maupun miskin—agar kita merindukan surga.',
+                quote: 'Semua orang di dunia pasti lelah. Kalau dunia terlalu nyaman, kita tidak akan pernah sungguh-sungguh merindukan surga.',
+                points: [
+                    '<strong>Tafsir Al-Insyiqaq:</strong> Ayat "<em>Innaaka kaadihun</em>" menegaskan bahwa manusia sejak awal sedang berjalan dan berjuang keras menuju perjumpaan dengan Tuhannya.',
+                    '<strong>Lelahnya Merata:</strong> Baik kaya maupun miskin, sudah menikah maupun belum, semuanya merasakan lelah dengan bentuk ujiannya masing-masing.',
+                    '<strong>Hikmah Besar:</strong> Rasa lelah adalah pengingat alami bahwa dunia bukan tempat tinggal abadi, melainkan persinggahan sementara.'
+                ],
+                dalil: 'QS. Al-Insyiqaq: 6 — "Wahai manusia! Sesungguhnya kamu telah bekerja keras menuju Tuhanmu, maka kamu akan menemui-Nya."',
+                actions: [
+                    'Berhentilah menuntut dunia untuk selalu sempurna dan tanpa rasa lelah.',
+                    'Jadikan setiap rasa letih sebagai pengingat untuk menyiapkan bekal menuju tempat istirahat sejati.'
+                ]
+            },
+            {
+                id: 9,
+                series: 'seri2',
+                seriesLabel: 'Seri #2 • Hakikat Kelelahan',
+                title: 'Ke Mana Lelah Diletakkan',
+                timestamp: '05:58',
+                seconds: 358,
+                icon: 'flame',
+                summary: 'Taat itu lelah, maksiat pun lelah. Pertanyaan terpenting adalah: di jalan mana lelah kita akan dipertanggungjawabkan?',
+                quote: 'Istirahat pertama kali seorang mukmin adalah ketika kakinya pertama kali menginjak surga.',
+                points: [
+                    '<strong>Taat Lelah, Maksiat Pun Lelah:</strong> Karena hidup pasti melelahkan, orang cerdas memilih lelah dalam ketaatan yang berujung pahala abadi.',
+                    '<strong>Kisah Imam Ahmad:</strong> Ketika ditanya kapan seorang hamba bisa beristirahat, beliau menjawab: "Saat pertama kali kakinya menginjak surga."',
+                    '<strong>Keteladanan Sufyan Ats-Tsauri:</strong> Menjaga semangat beramal dan berjuang meski tubuh letih karena memahami nilai akhirat.'
+                ],
+                dalil: 'Kata Imam Ahmad bin Hanbal rahimahullah: "Ar-rahatu fil jannah — istirahat sejati hanya ada di dalam surga."',
+                actions: [
+                    'Saat merasa malas beribadah karena lelah, ingatlah bahwa menunda ketaatan juga melelahkan jiwa.',
+                    'Arahkan energi dan lelah harianmu pada hal yang bernilai jariyah.'
+                ]
+            },
+            {
+                id: 10,
+                series: 'seri2',
+                seriesLabel: 'Seri #2 • Hakikat Kelelahan',
+                title: 'Dunia Tak Setara Sayap Nyamuk',
+                timestamp: '11:51',
+                seconds: 711,
+                icon: 'feather',
+                summary: 'Nilainya dunia bahkan tak sebanding dengan setengah sayap nyamuk—pelajaran berharga dari ghanimah Perang Hunain.',
+                quote: 'Tidakkah kalian rela kaum lain pulang membawa unta dan kambing, sementara kalian pulang membawa Rasulullah?',
+                points: [
+                    '<strong>Hadis Sayap Nyamuk:</strong> Seandainya dunia di sisi Allah bernilai seberat sayap nyamuk, niscaya orang kafir tak akan diberi seteguk air pun.',
+                    '<strong>Kisah Perang Hunain:</strong> Saat kaum Anshar merasa sedih soal pembagian ghanimah, Rasulullah menghibur mereka bahwa pulang bersama Nabi jauh lebih berharga dari harta dunia.',
+                    '<strong>Perspektif Nilai:</strong> Kesadaran ini mencegah kita hancur ketika kehilangan harta atau tertinggal secara materi.'
+                ],
+                dalil: 'HR. Tirmidzi: "Seandainya dunia itu di sisi Allah setara dengan sayap seekor nyamuk..."',
+                actions: [
+                    'Jangan korbankan iman, harga diri, atau waktu ibadah demi mengejar ambisi dunia yang sementara.',
+                    'Prioritaskan warisan ilmu dan amal di atas sekadar tumpukan angka.'
+                ]
+            },
+            {
+                id: 11,
+                series: 'seri2',
+                seriesLabel: 'Seri #2 • Hakikat Kelelahan',
+                title: 'Beban Hidup yang Sebenarnya: Dosa',
+                timestamp: '26:35',
+                seconds: 1595,
+                icon: 'anchor',
+                summary: 'Beban paling berat di punggung manusia bukanlah hutang atau sandwich generation, melainkan tumpukan dosa.',
+                quote: 'Dunia selalu membatasi kepuasan kita di kurva tertentu; hanya surga yang memberi kenikmatan tanpa batas kejenuhan.',
+                points: [
+                    '<strong>Tafsir "Wa wada’na ‘anka wizrak":</strong> Al-Qur’an menyebut beban yang paling memberatkan punggung adalah dosa (<em>wizr</em>), bukan sekadar beban finansial.',
+                    '<strong>Perspektif Sandwich Generation:</strong> Menanggung keluarga adalah ladang pahala besar, berbeda dengan dosa yang menggerogoti ketenangan hati.',
+                    '<strong>Satisfaction Curve Dunia vs Surga:</strong> Kenikmatan dunia cepat mencapai titik jenuh, sementara kenikmatan surga terus meningkat tanpa henti.'
+                ],
+                dalil: 'QS. Al-Insyirah: 2-3 — "Dan Kami pun telah menurunkan bebanmu darimu, yang memberatkan punggungmu."',
+                actions: [
+                    'Perbanyak istighfar setiap kali dada terasa sesak dan beban hidup terasa berat.',
+                    'Niatkan perjuangan menafkahi keluarga sebagai ibadah, bukan semata beban.'
+                ]
+            },
+            {
+                id: 12,
+                series: 'seri2',
+                seriesLabel: 'Seri #2 • Hakikat Kelelahan',
+                title: 'Ar-Rahatu fil Jannah & Penggugur Dosa',
+                timestamp: '34:08',
+                seconds: 2048,
+                icon: 'sun',
+                summary: 'Kenikmatan sejati tidak pernah diraih dengan bermalas-malasan. Lelahnya orang beriman justru menggugurkan dosa.',
+                quote: 'Ajruki ‘ala qadri nasabik — besarnya pahalamu berbanding lurus dengan besarnya lelah dan perjuanganmu.',
+                points: [
+                    '<strong>Kaidah Ibnu Qayyim:</strong> Kenikmatan besar tidak akan pernah diraih dengan bersantai dalam kenikmatan; ia butuh pengorbanan dan kesungguhan.',
+                    '<strong>Ukuran Pahala:</strong> Sabda Nabi kepada Aisyah menegaskan bahwa semakin besar usaha dan rasa lelah dalam kebaikan, semakin besar pula pahalanya.',
+                    '<strong>Penggugur Dosa:</strong> Bahkan kelelahan fisik dan kegelisahan yang dirasakan seorang mukmin jika disikapi dengan sabar akan menghapus dosa-dosanya.'
+                ],
+                dalil: 'HR. Muslim — "Sesungguhnya pahalamu sesuai dengan kadar kelelahanmu (dan nafkahmu)."',
+                actions: [
+                    'Ketika merasa lelah dalam bekerja atau beribadah, ucapkan Alhamdulillah dan niatkan sebagai penggugur dosa.',
+                    'Berani keluar dari zona nyaman untuk bertumbuh dalam kebaikan.'
+                ]
+            },
+            {
+                id: 13,
+                series: 'seri2',
+                seriesLabel: 'Seri #2 • Hakikat Kelelahan',
+                title: 'Sabar Mengingatkan Anak Salat',
+                timestamp: '48:52',
+                seconds: 2932,
+                icon: 'home',
+                summary: 'Makna wastabir: sabar ekstra dan rutin dalam mendidik keluarga salat, serta dampak kesalehan orang tua hingga 7 keturunan.',
+                quote: 'Warisan terbesar seorang orang tua bukan sekadar harta yang habis, melainkan kesalehan yang menjaga keturunannya.',
+                points: [
+                    '<strong>Makna "Wastabir":</strong> Mengajak keluarga menegakkan salat tidak cukup dengan sabar biasa, melainkan sabar ekstra, konsisten, dan berulang-ulang.',
+                    '<strong>Doa Nabi Ibrahim:</strong> Selalu memohon kepada Allah agar diri dan anak keturunan dijadikan sebagai orang-orang yang konsisten mendirikan salat (<em>muqimus shalah</em>).',
+                    '<strong>Dampak Kesalehan Orang Tua:</strong> Kebaikan dan ketakwaan orang tua menjadi perisai keberkahan yang Allah jaga hingga tujuh keturunan.'
+                ],
+                dalil: 'QS. Taha: 132 — "Dan perintahkanlah keluargamu melaksanakan salat dan sabarlah (wastabir) dalam mengerjakannya."',
+                actions: [
+                    'Biasakan mendoakan anak dan keluarga dengan doa Nabi Ibrahim (QS. Ibrahim: 40) setiap selesai salat.',
+                    'Ingatkan salat di rumah dengan kelembutan, keteladanan, dan konsistensi tanpa bosan.'
+                ]
+            },
+            // SERI #3 — FITYA ROOM EP.18: HATI TERASA KOSONG (6 Bab)
+            {
+                id: 14,
+                series: 'seri3',
+                seriesLabel: 'Seri #3 • Fitya Room Ep.18',
+                title: 'Fisik Beribadah, Hati Tidak Diajak',
+                timestamp: '00:37',
+                seconds: 37,
+                icon: 'heart',
+                summary: 'Mengapa sudah salat, ngaji, dan ikut kajian tapi hati masih kosong? Karena hanya fisik yang beribadah tanpa melibatkan hati.',
+                quote: 'Ketenangan (sakinah) itu datangnya vertikal dari Allah, bukan horizontal dari pengakuan atau validasi makhluk.',
+                points: [
+                    '<strong>Hanya Fisik yang Bergerak:</strong> Salat, mengaji, dan hadir di kajian sering kali dilakukan sebagai rutinitas fisik semata tanpa menghadirkan hati di dalamnya.',
+                    '<strong>Cek Ulang Niat:</strong> Evaluasi kembali apakah kita beribadah karena <em>peer pressure</em>, mencari validasi lingkungan, atau benar-benar tulus karena Allah.',
+                    '<strong>Arah Sakinah:</strong> Ketenangan sejati bersifat vertikal—diturunkan langsung oleh Allah ke dalam hati, bukan dicari secara horizontal dari manusia.'
+                ],
+                dalil: 'QS. Ar-Ra’d: 28 — "Alaa bidzikrillahi tathmainnul qulub (Ingatlah, hanya dengan mengingat Allah hati menjadi tenteram)."',
+                actions: [
+                    'Sebelum salat, ambil jeda 10 detik untuk menenangkan diri dan menyadari kepada siapa kita sedang menghadap.',
+                    'Luruskan niat di setiap aktivitas ibadah agar tidak terjebak pada pencarian validasi manusia.'
+                ]
+            },
+            {
+                id: 15,
+                series: 'seri3',
+                seriesLabel: 'Seri #3 • Fitya Room Ep.18',
+                title: 'Rahasia Doa & Kegelisahan sebagai Kafarat',
+                timestamp: '05:28',
+                seconds: 328,
+                icon: 'sparkles',
+                summary: 'Setiap doa pasti direspons Allah dalam 3 bentuk, dan kegelisahan yang hadir bisa menjadi penggugur dosa (kafarat).',
+                quote: 'Mengingat manusia itu adalah penyakit, sedangkan mengingat Allah adalah obat yang menenangkan jiwa.',
+                points: [
+                    '<strong>Tiga Bentuk Ijabah Doa:</strong> Setiap doa yang dipanjatkan pasti direspons Allah dalam salah satu dari 3 bentuk: dikabulkan di dunia, disimpan sebagai tabungan akhirat, atau dijadikan penolak bala.',
+                    '<strong>Kegelisahan sebagai Kafarat:</strong> Perasaan gelisah atau tidak nyaman yang muncul tiba-tiba bisa menjadi penggugur dosa apabila disikapi dengan sabar.',
+                    '<strong>Obat Jiwa yang Sejati:</strong> Terlalu sibuk memikirkan penilaian dan ekspektasi manusia hanya melahirkan luka, sedangkan dzikir kepada Allah menyembuhkan.'
+                ],
+                dalil: 'Kaidah ulama: "Dzikrul khalqi daa’, wa dzikrullahi dawaa’ (Mengingat manusia adalah penyakit, mengingat Allah adalah obat)."',
+                actions: [
+                    'Teruslah berdoa tanpa berprasangka buruk kepada Allah ketika jawaban belum terlihat di dunia.',
+                    'Ubah kegelisahan malam menjadi doa dan istighfar sebagai pelebur dosa.'
+                ]
+            },
+            {
+                id: 16,
+                series: 'seri3',
+                seriesLabel: 'Seri #3 • Fitya Room Ep.18',
+                title: 'Memahami Futur & Bahaya Berlebih dalam Hal Mubah',
+                timestamp: '08:30',
+                seconds: 510,
+                icon: 'battery-warning',
+                summary: 'Iman itu fluktuatif. Kenali penyebab utama futur agar kita tidak larut dalam kelemahan semangat beribadah.',
+                quote: 'Setiap amalan memiliki masa semangat dan masa futur; yang membedakan adalah bagaimana kita segera bangkit dan memohon ampun.',
+                points: [
+                    '<strong>Fluktuasi Iman:</strong> Naik turunnya iman adalah sifat alami manusia; ada fase puncak semangat dan ada fase loyo (<em>futur</em>).',
+                    '<strong>Tiga Penyebab Utama Futur:</strong> Terlalu banyak berinteraksi dengan makhluk, terlalu banyak tertawa, dan berlebih-lebihan dalam perkara mubah (tidur, makan, minum).',
+                    '<strong>Solusi Bangkit:</strong> Lakukan diagnosa penyebab futur, kuatkan <em>mujahadah</em> (kesungguhan melawan nafsu), dan perbanyak istighfar.'
+                ],
+                dalil: 'QS. Al-A’raf: 31 — "Kulu wasyrabu wala tusrifu (Makan dan minumlah, tetapi jangan berlebih-lebihan)."',
+                actions: [
+                    'Batasi waktu interaksi sosial yang tidak produktif dan kurangi berlebihan dalam tidur atau hiburan.',
+                    'Segera kembali ke amal wajib utama saat fase futur mulai terasa.'
+                ]
+            },
+            {
+                id: 17,
+                series: 'seri3',
+                seriesLabel: 'Seri #3 • Fitya Room Ep.18',
+                title: 'Ketenangan Hati vs Kenyamanan Fisik',
+                timestamp: '11:11',
+                seconds: 671,
+                icon: 'heart-handshake',
+                summary: 'Membedakan self-healing versi hawa nafsu dengan ketenangan hakiki. Fasilitas mewah pun tak menjamin tidur yang nyenyak.',
+                quote: 'Di dalam hati ada relung kesunyian dan kekosongan yang tak akan pernah terisi kecuali dengan kembali kepada Allah.',
+                points: [
+                    '<strong>Ilusi Self-Healing Fisik:</strong> Musik, film, game, dan nongkrong hanya memberi kenyamanan fisik sementara, bukan ketenangan hati yang permanen.',
+                    '<strong>Bukti Nyata:</strong> Bahkan orang yang menikmati kursi <em>first class</em> atau kamar <em>presidential suite</em> sekalipun tidak jarang masih membutuhkan obat tidur untuk memejamkan mata.',
+                    '<strong>Kaidah Ibnu Qayyim:</strong> <em>Fil qalbi wahsyatun</em>—ada rasa kesepian di dalam hati yang mustahil terobati selain dengan mendekat kepada Allah.'
+                ],
+                dalil: 'Imam Ibnul Qayyim: "Fil qalbi wahsyatun la yuziluha illal unsu billah (Di hati ada kekosongan yang tak hilang kecuali dengan keakraban bersama Allah)."',
+                actions: [
+                    'Evaluasi aktivitas self-healing kamu: apakah menenangkan jiwa atau justru semakin membuat hati kosong?',
+                    'Ganti sebagian waktu hiburan dengan ibadah sunnah dan tadabbur Al-Qur’an.'
+                ]
+            },
+            {
+                id: 18,
+                series: 'seri3',
+                seriesLabel: 'Seri #3 • Fitya Room Ep.18',
+                title: 'Mendahulukan Iman Sebelum Teknis Syariat',
+                timestamp: '14:39',
+                seconds: 879,
+                icon: 'book-open',
+                summary: 'Banyak kehampaan terjadi karena kita tahu teknis ibadah, tetapi tidak memiliki ruh keimanan dan tauhid di baliknya.',
+                quote: 'Agama bukan sekadar ritual teknis atau validasi lingkungan, melainkan keimanan dan munajat seorang hamba kepada Rabbnya.',
+                points: [
+                    '<strong>Tahu Teknis, Kehilangan Ruh:</strong> Kehampaan muncul saat kita rajin menjalankan teknis fikih tanpa menumbuhkan rasa cinta, takut, dan harap kepada Allah.',
+                    '<strong>Metode Pendidikan Nabi di Makkah:</strong> Para sahabat dididik dengan penguatan iman dan tauhid terlebih dahulu selama bertahun-tahun sebelum turunnya banyak syariat wajib di Madinah.',
+                    '<strong>Hakikat Munajat:</strong> Posisi paling dekat seorang hamba dengan Rabbnya adalah saat bersujud—di situlah ruh ibadah terasa hidup.'
+                ],
+                dalil: 'HR. Muslim — "Keadaan paling dekat seorang hamba dengan Tuhannya adalah ketika ia sedang bersujud."',
+                actions: [
+                    'Perdalam kembali kajian tentang tauhid, asma wa sifat, dan mengenal Allah (ma’rifatullah).',
+                    'Perpanjang sujudmu dan hadirkan rasa butuh yang mendalam saat bermunajat.'
+                ]
+            },
+            {
+                id: 19,
+                series: 'seri3',
+                seriesLabel: 'Seri #3 • Fitya Room Ep.18',
+                title: 'Fafirru Ilallah: Pulang Sebelum Terlambat',
+                timestamp: '19:35',
+                seconds: 1175,
+                icon: 'compass',
+                summary: 'Untuk anak muda (24–30 tahun) yang terjebak standar duniawi: tidak ada tempat lari dari Allah, pulanglah sebelum terlambat.',
+                quote: 'Seorang anak selalu merasa paling tenang di pelukan ibunya—padahal kasih sayang Allah jauh melebihi kasih sayang seorang ibu.',
+                points: [
+                    '<strong>Pesan untuk Usia 24–30 Tahun:</strong> Jangan biarkan dirimu hancur karena terjebak parameter pencapaian duniawi atau merasa sudah terlalu jauh untuk kembali.',
+                    '<strong>Tidak Ada Tempat Lari:</strong> Bumi ini adalah arena ciptaan Allah; ke mana pun manusia berlari, ia tetap berada di bawah kuasa-Nya. Tanda penuaan adalah pengingat dekatnya kematian.',
+                    '<strong>Analogi Pelukan Ibu:</strong> Sebagaimana anak berlari ke pelukan ibunya saat takut, seorang hamba seharusnya berlari menuju Allah yang kasih sayang-Nya tak terhingga.'
+                ],
+                dalil: 'QS. Adz-Dzariyat: 50 — "Fafirru ilallah (Maka segeralah kembali / berlarilah kepada Allah)."',
+                actions: [
+                    'Berhentilah membandingkan perjalanan hidupmu dengan timeline pencapaian orang lain.',
+                    'Mulailah langkah pulang hari ini—sekecil apa pun—dengan taubat yang tulus dan istighfar.'
+                ]
+            }
+        ];
+
+        const docMeta = {
+            seri1: {
+                badge: 'DOKUMEN 01 • SERI #1',
+                title: 'Menemukan Ketenangan & Keberkahan',
+                source: 'SUARA BERKELAS #132 (1 Jam 20 Menit)',
+                url: 'https://youtu.be/0V5VvlUjFYE',
+                filename: 'Barakah-Space_Seri-1_Ketenangan-dan-Keberkahan.doc'
+            },
+            seri2: {
+                badge: 'DOKUMEN 02 • SERI #2',
+                title: 'Kenapa Kita Selalu Merasa Lelah?',
+                source: 'Hakikat Kelelahan (53 Menit)',
+                url: 'https://youtu.be/vSKGmUg3s2I',
+                filename: 'Barakah-Space_Seri-2_Hakikat-Kelelahan.doc'
+            },
+            seri3: {
+                badge: 'DOKUMEN 03 • SERI #3',
+                title: 'Hidup Terus Berjalan, Tapi Hati Terasa Kosong',
+                source: 'Fitya Room Ep.18 (25 Menit)',
+                url: 'https://youtu.be/sDjS6xrlIqU',
+                filename: 'Barakah-Space_Seri-3_Fitya-Room-Ep18_Hati-Terasa-Kosong.doc'
+            }
+        };
+
+        const marqueeQuotes = [
+            "Waktu lebih berharga dari uang; uang yang hilang bisa dicari, waktu yang lewat tak kembali.",
+            "Satu amal yang diterima akan memanggil saudara-saudara kebaikan lainnya.",
+            "Jika hari ini engkau diuji, artinya engkau dianggap memenuhi syarat untuk naik kelas.",
+            "Yang sakit seringkali bukan fisiknya, melainkan sang pemimpinnya: hati.",
+            "Salat dhuha itu sendiri adalah rezeki yang jauh lebih besar daripada permintaan kita.",
+            "Yang ditanya Allah kelak adalah respon kita, bukan sikap orang lain kepada kita.",
+            "Istirahat pertama kali seorang mukmin adalah saat kakinya pertama kali menginjak surga.",
+            "Taat itu lelah, maksiat pun lelah. Poinnya: ke mana lelahmu diletakkan?",
+            "Dunia di sisi Allah bahkan tak setara dengan setengah sayap nyamuk.",
+            "Ajruki ‘ala qadri nasabik — pahalamu berbanding lurus dengan kadar lelahmu.",
+            "Ketenangan (sakinah) itu vertikal dari Allah, bukan horizontal dari makhluk.",
+            "Mengingat manusia adalah penyakit, mengingat Allah adalah obat.",
+            "Fil qalbi wahsyatun — di hati ada relung kosong yang tak terisi kecuali kembali kepada Allah.",
+            "Fafirru ilallah: berlarilah menuju Allah, kasih sayang-Nya jauh melebihi kasih sayang seorang ibu."
+        ];
+
+        const quizQuestions = [
+            {
+                id: 'q1',
+                text: 'Bagaimana perasaanmu terhadap waktumu dalam seminggu terakhir?',
+                options: [
+                    { label: 'Terasa sangat cepat, sibuk tapi kosong', score: 1 },
+                    { label: 'Lumayan teratur, meski kadang lalai', score: 2 },
+                    { label: 'Tenang, terarah, dan penuh makna', score: 3 }
+                ]
+            },
+            {
+                id: 'q2',
+                text: 'Saat beribadah (salat/ngaji/kajian), sejauh mana hatimu ikut hadir?',
+                options: [
+                    { label: 'Masih sekadar rutinitas fisik atau ikut-ikutan', score: 1 },
+                    { label: 'Mulai berusaha khusyuk walau sering teralihkan', score: 2 },
+                    { label: 'Terasa tenang, hidup, dan penuh rasa butuh', score: 3 }
+                ]
+            },
+            {
+                id: 'q3',
+                text: 'Saat beban hidup atau kehampaan terasa berat, apa langkah pertamamu?',
+                options: [
+                    { label: 'Menyalahkan keadaan atau lari ke hiburan sesaat', score: 1 },
+                    { label: 'Mencari ketenangan fisik dulu, baru berdoa', score: 2 },
+                    { label: 'Beristighfar, bersabar, dan berlari menuju Allah', score: 3 }
+                ]
+            }
+        ];
+
+        // State
+        let completedChapters = JSON.parse(localStorage.getItem('barakah_space_completed')) || [];
+        let currentFilter = 'all';
+        let activeModalId = null;
+
+        // Render Chapters
+        function renderChapters() {
+            const grid = document.getElementById('chapters-grid');
+            grid.innerHTML = '';
+
+            const filtered = currentFilter === 'all'
+                ? chapters
+                : chapters.filter(ch => ch.series === currentFilter);
+
+            filtered.forEach((ch, idx) => {
+                const isDone = completedChapters.includes(ch.id);
+                const seriesShort = ch.series === 'seri1' ? 'Seri #1' : (ch.series === 'seri2' ? 'Seri #2' : 'Seri #3');
+                const card = document.createElement('article');
+                card.className = 'luxury-card reveal rounded-2xl p-6 sm:p-7 flex flex-col justify-between cursor-pointer relative overflow-hidden group';
+                card.style.transitionDelay = `${(idx % 6) * 50}ms`;
+                card.onclick = () => openModal(ch.id);
+
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-start justify-between mb-5">
+                            <div class="w-11 h-11 rounded-xl bg-obsidian/90 border border-gold/25 flex items-center justify-center text-gold group-hover:bg-gold group-hover:text-obsidian transition-colors duration-300">
+                                <i data-lucide="${ch.icon}" class="w-5 h-5"></i>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-[10px] font-mono text-ivory/75 bg-white/5 border border-white/10 px-2.5 py-1 rounded-full">${ch.timestamp}</span>
+                                <button onclick="event.stopPropagation(); toggleComplete(${ch.id})" class="w-7 h-7 rounded-full border flex items-center justify-center transition-all ${isDone ? 'bg-gold border-gold text-obsidian' : 'border-white/20 text-transparent hover:border-gold/60'}" title="${isDone ? 'Tandai belum selesai' : 'Tandai selesai dipelajari'}">
+                                    <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="text-[10px] uppercase tracking-[0.2em] text-gold font-semibold">Bab ${String(ch.id).padStart(2, '0')}</span>
+                            <span class="text-[10px] text-muted">&bull; ${seriesShort}</span>
+                        </div>
+
+                        <h3 class="font-serif text-xl sm:text-2xl text-ivory group-hover:text-gold-light transition-colors leading-snug mb-3">
+                            ${ch.title}
+                        </h3>
+                        <p class="text-sm text-ivory/65 leading-relaxed font-light mb-6">
+                            ${ch.summary}
+                        </p>
+                    </div>
+
+                    <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs">
+                        <span class="uppercase tracking-[0.15em] text-gold-light/90 group-hover:translate-x-1 transition-transform flex items-center gap-1.5 font-medium">
+                            Selami Materi <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                        </span>
+                        ${isDone ? '<span class="text-[11px] text-gold font-medium">Selesai</span>' : ''}
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+
+            lucide.createIcons();
+            observeReveals();
+            updateProgressUI();
+        }
+
+        function setFilter(filter) {
+            currentFilter = filter;
+            document.querySelectorAll('.filter-tab').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.filter === filter);
+            });
+            renderChapters();
+        }
+
+        function toggleComplete(id) {
+            if (completedChapters.includes(id)) {
+                completedChapters = completedChapters.filter(item => item !== id);
+            } else {
+                completedChapters.push(id);
+            }
+            localStorage.setItem('barakah_space_completed', JSON.stringify(completedChapters));
+            renderChapters();
+            if (activeModalId === id) {
+                updateModalCompleteBtn(id);
+            }
+        }
+
+        function toggleCompleteFromModal() {
+            if (activeModalId !== null) {
+                toggleComplete(activeModalId);
+            }
+        }
+
+        function resetProgress() {
+            completedChapters = [];
+            localStorage.removeItem('barakah_space_completed');
+            renderChapters();
+        }
+
+        function updateProgressUI() {
+            const count = completedChapters.length;
+            const total = chapters.length;
+            const pct = Math.round((count / total) * 100);
+
+            document.getElementById('completed-count').textContent = count;
+            document.getElementById('nav-progress-text').textContent = `${pct}%`;
+            document.getElementById('nav-progress-ring').setAttribute('stroke-dasharray', `${pct}, 100`);
+
+            document.getElementById('panel-progress-label').textContent = `${count} dari ${total} Bab selesai (${pct}%)`;
+            document.getElementById('panel-progress-bar').style.width = `${pct}%`;
+        }
+
+        // Chapter Modal
+        function openModal(id) {
+            const ch = chapters.find(c => c.id === id);
+            if (!ch) return;
+
+            activeModalId = id;
+            const baseUrl = docMeta[ch.series].url;
+
+            document.getElementById('modal-series').textContent = ch.seriesLabel;
+            document.getElementById('modal-num').textContent = `Bab ${String(ch.id).padStart(2, '0')}`;
+            document.getElementById('modal-time').textContent = ch.timestamp;
+            document.getElementById('modal-link-time').textContent = ch.timestamp;
+            document.getElementById('modal-title').textContent = ch.title;
+            document.getElementById('modal-quote').textContent = `"${ch.quote}"`;
+            document.getElementById('modal-dalil').textContent = ch.dalil;
+            document.getElementById('modal-youtube-link').href = `${baseUrl}?t=${ch.seconds}`;
+
+            document.getElementById('modal-points').innerHTML = ch.points.map(pt => `
+                <li class="flex items-start gap-3">
+                    <span class="mt-2 w-1.5 h-1.5 rounded-full bg-gold shrink-0"></span>
+                    <span>${pt}</span>
+                </li>
+            `).join('');
+
+            document.getElementById('modal-actions').innerHTML = ch.actions.map(act => `
+                <li class="flex items-start gap-2.5">
+                    <i data-lucide="check-circle" class="w-4 h-4 text-gold shrink-0 mt-0.5"></i>
+                    <span>${act}</span>
+                </li>
+            `).join('');
+
+            updateModalCompleteBtn(id);
+            document.getElementById('chapter-modal').classList.add('open');
+            document.body.style.overflow = 'hidden';
+            lucide.createIcons();
+        }
+
+        function updateModalCompleteBtn(id) {
+            const btn = document.getElementById('modal-complete-btn');
+            const isDone = completedChapters.includes(id);
+            if (isDone) {
+                btn.className = 'w-full sm:w-auto px-6 py-3 rounded-full text-xs uppercase tracking-[0.15em] font-semibold transition-all flex items-center justify-center gap-2 bg-obsidian border border-gold text-gold-light';
+                btn.innerHTML = `<i data-lucide="check-circle-2" class="w-4 h-4 text-gold"></i> Selesai Dipelajari`;
+            } else {
+                btn.className = 'w-full sm:w-auto px-6 py-3 rounded-full text-xs uppercase tracking-[0.15em] font-semibold transition-all flex items-center justify-center gap-2 bg-gradient-to-r from-gold-dark via-gold to-gold-light text-obsidian hover:shadow-[0_0_20px_rgba(212,175,55,0.4)]';
+                btn.innerHTML = `<i data-lucide="check" class="w-4 h-4"></i> Tandai Selesai`;
+            }
+            lucide.createIcons();
+        }
+
+        function closeModal(event) {
+            if (event && event.target !== document.getElementById('chapter-modal')) return;
+            document.getElementById('chapter-modal').classList.remove('open');
+            document.body.style.overflow = '';
+            activeModalId = null;
+        }
+
+        // Document Reader & Print PDF Modal
+        function openDocModal(seriesKey) {
+            const meta = docMeta[seriesKey];
+            const items = chapters.filter(c => c.series === seriesKey);
+
+            document.getElementById('doc-badge').textContent = meta.badge;
+            document.getElementById('doc-pdf-btn').onclick = () => downloadAsPDF(seriesKey);
+            document.getElementById('doc-download-btn').onclick = () => downloadAsDoc(seriesKey);
+
+            const html = `
+                <div class="border-b border-gold/25 pb-6">
+                    <p class="text-xs uppercase tracking-[0.25em] text-gold mb-2 font-semibold">BARAKAH SPACE &bull; PANDUAN BELAJAR TERKURASI</p>
+                    <h2 class="font-serif text-3xl sm:text-4xl text-ivory mb-3">${meta.title}</h2>
+                    <p class="text-sm text-ivory/75">Narasumber: <strong class="text-ivory">Ustadz Abdurrahman Zahier, BBA</strong></p>
+                    <p class="text-xs text-muted mt-1">Sumber Video: ${meta.source} &bull; ${meta.url}</p>
+                </div>
+                ${items.map(ch => `
+                    <section class="print-break space-y-3 border-b border-white/10 pb-6 last:border-b-0">
+                        <div class="flex items-center justify-between gap-4">
+                            <h3 class="font-serif text-xl sm:text-2xl text-gold-light">Bab ${String(ch.id).padStart(2, '0')}: ${ch.title}</h3>
+                            <span class="text-xs font-mono text-muted shrink-0">[${ch.timestamp}]</span>
+                        </div>
+                        <blockquote class="border-l-2 border-gold pl-4 italic text-sm sm:text-base text-ivory/90 font-serif">
+                            &ldquo;${ch.quote}&rdquo;
+                        </blockquote>
+                        <ul class="space-y-2 text-sm text-ivory/80 leading-relaxed list-disc pl-5">
+                            ${ch.points.map(pt => `<li>${pt}</li>`).join('')}
+                        </ul>
+                        <p class="text-xs sm:text-sm italic text-ivory/70 bg-obsidian/60 p-3 rounded-lg border border-gold/15">
+                            <strong class="text-gold not-italic">Dalil &amp; Kaidah:</strong> ${ch.dalil}
+                        </p>
+                        <div class="text-xs sm:text-sm text-ivory/80">
+                            <strong class="text-gold-light">Langkah Aksi Nyata:</strong>
+                            <ul class="list-disc pl-5 mt-1 space-y-1">
+                                ${ch.actions.map(act => `<li>${act}</li>`).join('')}
+                            </ul>
+                        </div>
+                    </section>
+                `).join('')}
+            `;
+
+            document.getElementById('doc-content').innerHTML = html;
+            document.getElementById('doc-modal').classList.add('open');
+            document.body.style.overflow = 'hidden';
+            lucide.createIcons();
+        }
+
+        function closeDocModal(event) {
+            if (event && event.target !== document.getElementById('doc-modal')) return;
+            document.getElementById('doc-modal').classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        // Toast Notification Helper
+        let toastTimer = null;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const msg = document.getElementById('toast-message');
+            msg.textContent = message;
+            toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+                toast.classList.remove('opacity-100', 'translate-y-0');
+            }, 5200);
+        }
+
+        // Helper: Build Clean Book-Style HTML for PDF Print or Word .doc
+        function buildBookHTML(seriesKey, isWordDoc = false) {
+            const meta = docMeta[seriesKey];
+            const items = chapters.filter(c => c.series === seriesKey);
+
+            const chaptersHtml = items.map(ch => `
+                <section class="chapter">
+                    <div class="chapter-header">
+                        <span class="chapter-num">BAB ${String(ch.id).padStart(2, '0')}</span>
+                        <span class="chapter-time">Menit ${ch.timestamp}</span>
+                    </div>
+                    <h2 class="chapter-title">${ch.title}</h2>
+                    <blockquote class="quote">&ldquo;${ch.quote}&rdquo;</blockquote>
+                    <h3 class="subhead">Uraian Materi Mendalam</h3>
+                    <ul class="points">
+                        ${ch.points.map(pt => `<li>${pt}</li>`).join('')}
+                    </ul>
+                    <div class="dalil-box">
+                        <strong>Dalil &amp; Kaidah:</strong> ${ch.dalil}
+                    </div>
+                    <h3 class="subhead">Langkah Aksi Nyata</h3>
+                    <ul class="actions">
+                        ${ch.actions.map(act => `<li>${act}</li>`).join('')}
+                    </ul>
+                </section>
+            `).join('');
+
+            const wordAttrs = isWordDoc
+                ? `xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"`
+                : '';
+
+            return `<!DOCTYPE html>
+<html lang="id" ${wordAttrs}>
+<head>
+    <meta charset="UTF-8">
+    <title>BARAKAH SPACE — ${meta.title}</title>
+    <style>
+        body {
+            font-family: Georgia, "Times New Roman", serif;
+            color: #1f1f24;
+            background: #ffffff;
+            margin: 0;
+            padding: 36px 42px;
+            line-height: 1.65;
+        }
+        .cover {
+            border-bottom: 2px solid #b89228;
+            padding-bottom: 18px;
+            margin-bottom: 28px;
+        }
+        .brand {
+            font-family: Arial, sans-serif;
+            font-size: 10pt;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: #9c7c1a;
+            font-weight: bold;
+            margin: 0 0 6px 0;
+        }
+        .doc-title {
+            font-size: 24pt;
+            color: #111115;
+            margin: 0 0 8px 0;
+            line-height: 1.2;
+        }
+        .meta {
+            font-family: Arial, sans-serif;
+            font-size: 9.5pt;
+            color: #555555;
+            margin: 2px 0;
+        }
+        .chapter {
+            page-break-inside: avoid;
+            margin-bottom: 26px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid #e2d9c2;
+        }
+        .chapter:last-child { border-bottom: none; }
+        .chapter-header {
+            font-family: Arial, sans-serif;
+            font-size: 8.5pt;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #9c7c1a;
+            margin-bottom: 4px;
+            display: flex;
+            justify-content: space-between;
+        }
+        .chapter-title {
+            font-size: 15pt;
+            color: #141418;
+            margin: 0 0 10px 0;
+        }
+        .quote {
+            border-left: 3px solid #c9a227;
+            background: #fbf8ef;
+            padding: 10px 14px;
+            margin: 10px 0 14px 0;
+            font-style: italic;
+            color: #4a3d14;
+            font-size: 11pt;
+        }
+        .subhead {
+            font-family: Arial, sans-serif;
+            font-size: 9.5pt;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #7c6112;
+            margin: 12px 0 6px 0;
+        }
+        .points, .actions {
+            font-family: Arial, sans-serif;
+            font-size: 10pt;
+            margin: 0 0 10px 0;
+            padding-left: 20px;
+            color: #2b2b30;
+        }
+        .points li, .actions li { margin-bottom: 5px; }
+        .dalil-box {
+            font-family: Arial, sans-serif;
+            font-size: 9.5pt;
+            background: #f6f4ee;
+            border: 1px solid #dfd4b6;
+            padding: 9px 12px;
+            margin: 10px 0;
+            font-style: italic;
+            color: #333338;
+        }
+        .footer {
+            margin-top: 28px;
+            padding-top: 12px;
+            border-top: 1px solid #d9d9d9;
+            font-family: Arial, sans-serif;
+            font-size: 8.5pt;
+            color: #777777;
+            text-align: center;
+        }
+        @media print {
+            body { padding: 14px 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="cover">
+        <p class="brand">BARAKAH SPACE &bull; ${meta.badge}</p>
+        <h1 class="doc-title">${meta.title}</h1>
+        <p class="meta"><strong>Narasumber:</strong> Ustadz Abdurrahman Zahier, BBA</p>
+        <p class="meta"><strong>Sumber Video:</strong> ${meta.source} &mdash; ${meta.url}</p>
+    </div>
+    ${chaptersHtml}
+    <div class="footer">
+        Disusun oleh BARAKAH SPACE &mdash; Platform Pembelajaran Islam Modern &bull; Gunakan catatan ini untuk belajar dan merenung.
+    </div>
+</body>
+</html>`;
+        }
+
+        // Option 1: Download PDF (opens clean printable book view and triggers Save as PDF dialog)
+        function downloadAsPDF(seriesKey) {
+            const bookHtml = buildBookHTML(seriesKey, false);
+            const printWin = window.open('', '_blank', 'width=900,height=720');
+            if (printWin) {
+                printWin.document.open();
+                printWin.document.write(bookHtml);
+                printWin.document.close();
+                showToast('Jendela PDF terbuka — pilih "Save as PDF / Simpan sebagai PDF" pada dialog cetak.');
+                setTimeout(() => {
+                    printWin.focus();
+                    printWin.print();
+                }, 450);
+            } else {
+                openDocModal(seriesKey);
+                showToast('Popup diblokir browser. Membuka pratinjau cetak — pilih "Save as PDF".');
+                setTimeout(() => {
+                    window.print();
+                }, 400);
+            }
+        }
+
+        // Option 2: Download Editable (.doc) compatible with Microsoft Word & Google Docs
+        function downloadAsDoc(seriesKey) {
+            const meta = docMeta[seriesKey];
+            const wordHtml = buildBookHTML(seriesKey, true);
+            const blob = new Blob(['\ufeff', wordHtml], { type: 'application/msword;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = meta.filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast(`File "${meta.filename}" berhasil diunduh dan siap diedit di Word / Google Docs.`);
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeModal();
+                closeDocModal();
+            }
+        });
+
+        // Marquee
+        function renderMarquee() {
+            const track = document.getElementById('marquee-track');
+            const doubled = [...marqueeQuotes, ...marqueeQuotes];
+            track.innerHTML = doubled.map(q => `
+                <div class="flex items-center gap-6 px-6 py-4 rounded-2xl border border-gold/25 bg-obsidian/75 backdrop-blur-sm whitespace-nowrap">
+                    <span class="font-serif italic text-base sm:text-lg text-ivory/90">&ldquo;${q}&rdquo;</span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+                </div>
+            `).join('');
+        }
+
+        // Quiz
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = quizQuestions.map((q, idx) => `
+                <div class="space-y-3">
+                    <p class="font-serif text-lg sm:text-xl text-ivory"><span class="text-gold mr-2">0${idx + 1}.</span>${q.text}</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        ${q.options.map(opt => `
+                            <label class="relative flex items-center gap-3 p-4 rounded-xl border border-white/10 bg-obsidian/65 cursor-pointer hover:border-gold/45 transition-all has-[:checked]:border-gold has-[:checked]:bg-gold/10">
+                                <input type="radio" name="${q.id}" value="${opt.score}" class="accent-[#d4af37] w-4 h-4 shrink-0">
+                                <span class="text-xs sm:text-sm text-ivory/85">${opt.label}</span>
+                            </label>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function evaluateReflection() {
+            let total = 0;
+            let answered = 0;
+            quizQuestions.forEach(q => {
+                const selected = document.querySelector(`input[name="${q.id}"]:checked`);
+                if (selected) {
+                    total += parseInt(selected.value, 10);
+                    answered++;
+                }
+            });
+
+            const resBox = document.getElementById('quiz-result');
+            const title = document.getElementById('result-title');
+            const desc = document.getElementById('result-desc');
+            const advice = document.getElementById('result-advice');
+
+            if (answered < quizQuestions.length) {
+                title.textContent = 'Lengkapi Cermin Hati Dulu';
+                desc.textContent = 'Silakan pilih satu jawaban pada setiap pertanyaan di atas agar refleksi yang tampil sesuai dengan kondisi Anda.';
+                advice.textContent = '';
+                resBox.classList.remove('hidden');
+                return;
+            }
+
+            if (total <= 4) {
+                title.textContent = 'Waktunya Pulang & Menata Ulang Hati';
+                desc.textContent = 'Sepertinya hatimu sedang lelah mendayung dan terasa sunyi. Ingatlah: ketenangan itu vertikal dari Allah, dan tidak ada tempat lari yang lebih aman selain kembali kepada-Nya.';
+                advice.textContent = 'Rekomendasi Bab: Mulai dari Bab 14 (Fisik Beribadah, Hati Tidak Diajak), Bab 17 (Ketenangan vs Kenyamanan Fisik), dan Bab 19 (Fafirru Ilallah).';
+            } else if (total <= 7) {
+                title.textContent = 'Sedang Bertumbuh & Terkurasi';
+                desc.textContent = 'Kamu sudah mulai mengenali arah kompas hati. Tetap jaga filter lingkungan, waspadai futur akibat berlebihan dalam hal mubah, dan perkuat akar prinsipmu.';
+                advice.textContent = 'Rekomendasi Bab: Perkuat ketenangan melalui Bab 05 (Konsep Rezeki), Bab 09 (Ke Mana Lelah Diletakkan), dan Bab 16 (Memahami Futur).';
+            } else {
+                title.textContent = 'Hati yang Tenang & Berakar Kokoh';
+                desc.textContent = 'Alhamdulillah, kamu memiliki kesadaran yang jernih tentang waktu, beban, iman, dan arah pulangmu. Rawat terus circle kebaikan dan kerendahan hati.';
+                advice.textContent = 'Rekomendasi Bab: Jaga konsistensi lewat Bab 02 (Ibadah yang Diterima), Bab 13 (Sabar Mengingatkan Anak Salat), dan Bab 18 (Iman Sebelum Teknis Syariat).';
+            }
+
+            resBox.classList.remove('hidden');
+            resBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        // Scroll Progress Bar
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrollPct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+            document.getElementById('scroll-progress').style.width = `${scrollPct}%`;
+        });
+
+        // IntersectionObserver
+        function observeReveals() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        }
+
+        // Init
+        document.addEventListener('DOMContentLoaded', () => {
+            renderChapters();
+            renderMarquee();
+            renderQuiz();
+            observeReveals();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
