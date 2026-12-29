@@ -48,23 +48,15 @@
             overflow-x: hidden;
             -webkit-font-smoothing: antialiased;
         }
-
-        /* Custom Scrollbar */
         ::-webkit-scrollbar { width: 6px; }
         ::-webkit-scrollbar-track { background: #08080a; }
-        ::-webkit-scrollbar-thumb {
-            background: rgba(212, 175, 55, 0.35);
-            border-radius: 9999px;
-        }
+        ::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, 0.35); border-radius: 9999px; }
         ::-webkit-scrollbar-thumb:hover { background: rgba(212, 175, 55, 0.7); }
 
-        /* Subtle Ambient Dot Pattern */
         .bg-noise {
             background-image: radial-gradient(rgba(212, 175, 55, 0.045) 1px, transparent 0);
             background-size: 32px 32px;
         }
-
-        /* Floating Glowing Orbs */
         @keyframes floatOrb1 {
             0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.2; }
             50% { transform: translate(45px, -55px) scale(1.16); opacity: 0.34; }
@@ -76,29 +68,21 @@
         .orb-1 { animation: floatOrb1 14s ease-in-out infinite; }
         .orb-2 { animation: floatOrb2 18s ease-in-out infinite; }
 
-        /* Hero Staggered Reveal */
         .hero-reveal {
             opacity: 0;
             transform: translateY(26px);
             animation: heroReveal 1.05s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
-        @keyframes heroReveal {
-            to { opacity: 1; transform: translateY(0); }
-        }
+        @keyframes heroReveal { to { opacity: 1; transform: translateY(0); } }
 
-        /* Scroll Reveal Utility */
         .reveal {
             opacity: 0;
             transform: translateY(32px);
             transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
             will-change: opacity, transform;
         }
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
+        .reveal.active { opacity: 1; transform: translateY(0); }
 
-        /* Gold Shimmer Text */
         .text-gold-shimmer {
             background: linear-gradient(110deg, #f3e5ab 18%, #d4af37 44%, #fff8d6 55%, #d4af37 76%, #9c7c1a 100%);
             background-size: 200% auto;
@@ -106,11 +90,8 @@
             -webkit-text-fill-color: transparent;
             animation: goldShimmer 6.5s linear infinite;
         }
-        @keyframes goldShimmer {
-            to { background-position: 200% center; }
-        }
+        @keyframes goldShimmer { to { background-position: 200% center; } }
 
-        /* Infinite Horizontal Marquee */
         @keyframes marquee {
             0% { transform: translateX(0%); }
             100% { transform: translateX(-50%); }
@@ -120,11 +101,8 @@
             width: max-content;
             animation: marquee 56s linear infinite;
         }
-        .marquee-container:hover .animate-marquee {
-            animation-play-state: paused;
-        }
+        .marquee-container:hover .animate-marquee { animation-play-state: paused; }
 
-        /* Glassmorphic Card Styles */
         .luxury-card {
             background: linear-gradient(145deg, rgba(18, 18, 22, 0.92), rgba(10, 10, 14, 0.96));
             border: 1px solid rgba(212, 175, 55, 0.18);
@@ -135,17 +113,13 @@
             box-shadow: 0 20px 50px -15px rgba(212, 175, 55, 0.18), 0 0 0 1px rgba(212, 175, 55, 0.14);
         }
 
-        /* Filter Tabs */
         .filter-tab {
             border: 1px solid rgba(212, 175, 55, 0.2);
             background: rgba(18, 18, 22, 0.72);
             color: rgba(248, 245, 240, 0.75);
             transition: all 0.3s ease;
         }
-        .filter-tab:hover {
-            border-color: rgba(212, 175, 55, 0.55);
-            color: #f3e5ab;
-        }
+        .filter-tab:hover { border-color: rgba(212, 175, 55, 0.55); color: #f3e5ab; }
         .filter-tab.active {
             background: linear-gradient(135deg, #9c7c1a, #d4af37, #f3e5ab);
             color: #08080a;
@@ -154,74 +128,24 @@
             font-weight: 700;
         }
 
-        /* Modal Transitions */
-        .modal-backdrop {
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.3s ease;
-        }
-        .modal-backdrop.open {
-            opacity: 1;
-            pointer-events: auto;
-        }
-        .modal-panel {
-            transform: translateY(24px) scale(0.97);
-            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .modal-backdrop.open .modal-panel {
-            transform: translateY(0) scale(1);
-        }
+        .modal-backdrop { opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
+        .modal-backdrop.open { opacity: 1; pointer-events: auto; }
+        .modal-panel { transform: translateY(24px) scale(0.97); transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+        .modal-backdrop.open .modal-panel { transform: translateY(0) scale(1); }
 
-        /* Decorative Gold Hairline */
         .gold-divider {
             height: 1px;
             background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.48), transparent);
         }
 
-        /* Publication-Grade Print Stylesheet for PDF Export */
         @media print {
-            body {
-                background: #ffffff !important;
-                color: #111111 !important;
-                font-family: 'Plus Jakarta Sans', sans-serif !important;
-            }
-            header, footer, main, .no-print, #chapter-modal, .bg-noise, .orb-1, .orb-2 {
-                display: none !important;
-            }
-            #doc-modal {
-                position: static !important;
-                opacity: 1 !important;
-                pointer-events: auto !important;
-                background: #ffffff !important;
-                padding: 0 !important;
-                display: block !important;
-            }
-            #doc-modal .modal-panel {
-                transform: none !important;
-                max-width: 100% !important;
-                max-height: none !important;
-                overflow: visible !important;
-                background: #ffffff !important;
-                color: #111111 !important;
-                border: none !important;
-                box-shadow: none !important;
-                padding: 0 !important;
-            }
-            #doc-modal * {
-                color: #111111 !important;
-                background: transparent !important;
-                border-color: #cccccc !important;
-            }
-            #doc-modal .print-break {
-                page-break-inside: avoid;
-                margin-bottom: 18px;
-                padding-bottom: 14px;
-                border-bottom: 1px solid #dddddd !important;
-            }
-            #doc-modal h2, #doc-modal h3, #doc-modal h4 {
-                font-family: 'Playfair Display', serif !important;
-                color: #000000 !important;
-            }
+            body { background: #ffffff !important; color: #111111 !important; font-family: 'Plus Jakarta Sans', sans-serif !important; }
+            header, footer, main, .no-print, #chapter-modal, .bg-noise, .orb-1, .orb-2 { display: none !important; }
+            #doc-modal { position: static !important; opacity: 1 !important; pointer-events: auto !important; background: #ffffff !important; padding: 0 !important; display: block !important; }
+            #doc-modal .modal-panel { transform: none !important; max-width: 100% !important; max-height: none !important; overflow: visible !important; background: #ffffff !important; color: #111111 !important; border: none !important; box-shadow: none !important; padding: 0 !important; }
+            #doc-modal * { color: #111111 !important; background: transparent !important; border-color: #cccccc !important; }
+            #doc-modal .print-break { page-break-inside: avoid; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid #dddddd !important; }
+            #doc-modal h2, #doc-modal h3, #doc-modal h4 { font-family: 'Playfair Display', serif !important; color: #000000 !important; }
         }
     </style>
 </head>
@@ -249,7 +173,7 @@
                     </div>
                     <div class="hidden sm:block">
                         <p class="text-[11px] uppercase tracking-[0.22em] text-gold font-semibold">BARAKAH SPACE</p>
-                        <p class="text-[10px] text-muted">Pembelajaran Islam Modern</p>
+                        <p class="text-[10px] text-muted">Created by Asshuffah</p>
                     </div>
                 </a>
 
@@ -258,6 +182,7 @@
                     <a href="#asatidzah" class="hover:text-gold-light transition-colors">Asatidzah</a>
                     <a href="#biografi" class="hover:text-gold-light transition-colors">Biografi</a>
                     <a href="#catatan" class="hover:text-gold-light transition-colors">Catatan PDF</a>
+                    <a href="#klip-video" class="hover:text-gold-light transition-colors">Klip Video</a>
                     <a href="#kurikulum" class="hover:text-gold-light transition-colors">19 Bab</a>
                     <a href="#refleksi" class="hover:text-gold-light transition-colors">Cermin Hati</a>
                 </nav>
@@ -288,10 +213,14 @@
                     <span class="w-1.5 h-1.5 rounded-full bg-gold animate-pulse"></span>
                 </div>
 
-                <h1 class="hero-reveal font-serif text-5xl sm:text-7xl lg:text-8xl font-normal leading-[1.06] tracking-tight mb-6" style="animation-delay: 0.22s;">
+                <h1 class="hero-reveal font-serif text-5xl sm:text-7xl lg:text-8xl font-normal leading-[1.06] tracking-tight mb-4" style="animation-delay: 0.22s;">
                     <span class="text-gold-shimmer">BARAKAH</span><br />
                     <span class="italic text-ivory">SPACE</span>
                 </h1>
+
+                <p class="hero-reveal text-[11px] sm:text-xs uppercase tracking-[0.34em] text-gold/85 mb-6" style="animation-delay: 0.28s;">
+                    &mdash; Created by Asshuffah &mdash;
+                </p>
 
                 <p class="hero-reveal font-cormorant italic text-lg sm:text-2xl text-gold-light/90 max-w-3xl mx-auto mb-5" style="animation-delay: 0.34s;">
                     &ldquo;Ruang pulang untuk belajar, merenung, dan menata hati&mdash;dari intisari bacaan hingga kajian video para Asatidzah.&rdquo;
@@ -371,8 +300,8 @@
                 <div class="reveal luxury-card rounded-3xl p-7 flex flex-col justify-between opacity-75 hover:opacity-100" style="transition-delay: 60ms;">
                     <div>
                         <div class="flex items-center justify-between mb-6">
-                            <div class="w-12 h-12 rounded-2xl border border-white/15 bg-obsidian flex items-center justify-center font-serif text-ivory/60 text-lg font-semibold">
-                                KB
+                            <div class="w-12 h-12 rounded-2xl border border-white/15 bg-obsidian flex items-center justify-center font-serif text-ivory/80 text-sm font-semibold tracking-wider">
+                                KHB
                             </div>
                             <span class="px-3 py-1 rounded-full bg-white/5 border border-white/15 text-[10px] uppercase tracking-[0.18em] text-muted font-medium">
                                 SEGERA HADIR
@@ -391,14 +320,14 @@
                 <div class="reveal luxury-card rounded-3xl p-7 flex flex-col justify-between opacity-75 hover:opacity-100" style="transition-delay: 120ms;">
                     <div>
                         <div class="flex items-center justify-between mb-6">
-                            <div class="w-12 h-12 rounded-2xl border border-white/15 bg-obsidian flex items-center justify-center font-serif text-ivory/60 text-lg font-semibold">
-                                NS
+                            <div class="w-12 h-12 rounded-2xl border border-white/15 bg-obsidian flex items-center justify-center font-serif text-ivory/80 text-sm font-semibold tracking-wider">
+                                NSQ
                             </div>
                             <span class="px-3 py-1 rounded-full bg-white/5 border border-white/15 text-[10px] uppercase tracking-[0.18em] text-muted font-medium">
                                 SEGERA HADIR
                             </span>
                         </div>
-                        <h3 class="font-serif text-2xl text-ivory/90 mb-2">Ustadz Nursamsul</h3>
+                        <h3 class="font-serif text-2xl text-ivory/90 mb-2">Ustadz Nursamsul Qomar</h3>
                         <p class="text-xs text-muted leading-relaxed mb-6">
                             Kurasi tadabbur, akhlak harian, dan penguatan iman sedang dalam tahap penyusunan catatan.
                         </p>
@@ -411,8 +340,8 @@
                 <div class="reveal luxury-card rounded-3xl p-7 flex flex-col justify-between opacity-75 hover:opacity-100" style="transition-delay: 180ms;">
                     <div>
                         <div class="flex items-center justify-between mb-6">
-                            <div class="w-12 h-12 rounded-2xl border border-white/15 bg-obsidian flex items-center justify-center font-serif text-ivory/60 text-lg font-semibold">
-                                SR
+                            <div class="w-12 h-12 rounded-2xl border border-white/15 bg-obsidian flex items-center justify-center font-serif text-ivory/80 text-sm font-semibold tracking-wider">
+                                SRB
                             </div>
                             <span class="px-3 py-1 rounded-full bg-white/5 border border-white/15 text-[10px] uppercase tracking-[0.18em] text-muted font-medium">
                                 SEGERA HADIR
@@ -431,8 +360,8 @@
                 <div class="reveal luxury-card rounded-3xl p-7 flex flex-col justify-between opacity-75 hover:opacity-100" style="transition-delay: 240ms;">
                     <div>
                         <div class="flex items-center justify-between mb-6">
-                            <div class="w-12 h-12 rounded-2xl border border-white/15 bg-obsidian flex items-center justify-center font-serif text-ivory/60 text-lg font-semibold">
-                                MN
+                            <div class="w-12 h-12 rounded-2xl border border-white/15 bg-obsidian flex items-center justify-center font-serif text-ivory/80 text-sm font-semibold tracking-wider">
+                                MND
                             </div>
                             <span class="px-3 py-1 rounded-full bg-white/5 border border-white/15 text-[10px] uppercase tracking-[0.18em] text-muted font-medium">
                                 SEGERA HADIR
@@ -458,7 +387,6 @@
                 <div class="absolute -left-24 -bottom-24 w-72 h-72 rounded-full bg-gold/10 blur-3xl pointer-events-none"></div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
-                    <!-- Gold Monogram Emblem -->
                     <div class="lg:col-span-4 flex flex-col items-center text-center">
                         <div class="relative w-44 h-44 sm:w-52 sm:h-52 rounded-full p-[2px] bg-gradient-to-br from-gold-light via-gold to-gold-dark shadow-[0_0_50px_rgba(212,175,55,0.22)]">
                             <div class="w-full h-full rounded-full bg-obsidian flex flex-col items-center justify-center border border-gold/30">
@@ -471,7 +399,6 @@
                         </div>
                     </div>
 
-                    <!-- Bio Content -->
                     <div class="lg:col-span-8">
                         <p class="text-xs uppercase tracking-[0.26em] text-gold mb-3 font-medium">Biografi Narasumber Utama</p>
                         <h2 class="font-serif text-3xl sm:text-5xl text-ivory mb-5 leading-tight">
@@ -484,7 +411,6 @@
                             Setiap nasihatnya hangat dan menyentuh keresahan masa kini&mdash;seperti <em>overthinking</em>, kehampaan hati, keberkahan waktu, dan hakikat kelelahan&mdash;serta senantiasa berakar kuat pada Al-Qur&rsquo;an, Hadis, dan untaian hikmah para ulama seperti <strong class="text-gold-light font-medium">Imam Ibnul Qayyim Al-Jauziyah</strong>.
                         </p>
 
-                        <!-- Official YouTube Channel CTA -->
                         <div class="mb-8">
                             <a href="https://www.youtube.com/@abdurrahmaanzahier" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-gold-dark via-gold to-gold-light text-obsidian font-semibold text-xs sm:text-sm uppercase tracking-[0.12em] hover:shadow-[0_0_28px_rgba(212,175,55,0.45)] transition-all duration-300 transform hover:-translate-y-0.5">
                                 <i data-lucide="youtube" class="w-4 h-4"></i>
@@ -493,7 +419,6 @@
                             </a>
                         </div>
 
-                        <!-- Stats -->
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6 border-t border-gold/20">
                             <div class="p-4 rounded-2xl bg-obsidian/75 border border-gold/15">
                                 <p class="font-serif text-2xl sm:text-3xl text-gold-light">3 Seri</p>
@@ -532,7 +457,6 @@
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-7">
                 <!-- Dokumen 1 -->
                 <article class="reveal group rounded-3xl overflow-hidden border border-gold/25 bg-charcoal/85 backdrop-blur-md hover:border-gold/60 transition-all duration-500 shadow-2xl shadow-black/60 flex flex-col">
-                    <!-- Custom CSS/SVG Poster Cover 1 -->
                     <div class="relative aspect-video w-full overflow-hidden bg-[#0a0a0e] p-5 sm:p-6 flex flex-col justify-between border-b border-gold/20">
                         <svg class="absolute inset-0 w-full h-full opacity-35 group-hover:scale-105 transition-transform duration-700" viewBox="0 0 640 360" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
                             <defs>
@@ -551,9 +475,7 @@
                             <path d="M0 290 Q 220 200 420 260 T 640 190" stroke="url(#line1)" stroke-width="1.2" fill="none"/>
                         </svg>
                         <div class="relative z-10 flex items-center justify-between">
-                            <span class="px-2.5 py-1 rounded-full bg-obsidian/80 border border-gold/40 text-[10px] uppercase tracking-[0.18em] text-gold-light font-semibold">
-                                DOKUMEN 01
-                            </span>
+                            <span class="px-2.5 py-1 rounded-full bg-obsidian/80 border border-gold/40 text-[10px] uppercase tracking-[0.18em] text-gold-light font-semibold">DOKUMEN 01</span>
                             <span class="px-2.5 py-1 rounded-full bg-obsidian/80 border border-white/10 text-[10px] text-ivory/80 font-mono flex items-center gap-1">
                                 <i data-lucide="clock" class="w-3 h-3 text-gold"></i> 1j 20m
                             </span>
@@ -595,7 +517,6 @@
 
                 <!-- Dokumen 2 -->
                 <article class="reveal group rounded-3xl overflow-hidden border border-gold/25 bg-charcoal/85 backdrop-blur-md hover:border-gold/60 transition-all duration-500 shadow-2xl shadow-black/60 flex flex-col" style="transition-delay: 80ms;">
-                    <!-- Custom CSS/SVG Poster Cover 2 -->
                     <div class="relative aspect-video w-full overflow-hidden bg-[#0a0a0e] p-5 sm:p-6 flex flex-col justify-between border-b border-gold/20">
                         <svg class="absolute inset-0 w-full h-full opacity-35 group-hover:scale-105 transition-transform duration-700" viewBox="0 0 640 360" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
                             <defs>
@@ -614,9 +535,7 @@
                             <path d="M0 120 C 180 180, 320 40, 640 200" stroke="url(#line2)" stroke-width="1.2" fill="none"/>
                         </svg>
                         <div class="relative z-10 flex items-center justify-between">
-                            <span class="px-2.5 py-1 rounded-full bg-obsidian/80 border border-gold/40 text-[10px] uppercase tracking-[0.18em] text-gold-light font-semibold">
-                                DOKUMEN 02
-                            </span>
+                            <span class="px-2.5 py-1 rounded-full bg-obsidian/80 border border-gold/40 text-[10px] uppercase tracking-[0.18em] text-gold-light font-semibold">DOKUMEN 02</span>
                             <span class="px-2.5 py-1 rounded-full bg-obsidian/80 border border-white/10 text-[10px] text-ivory/80 font-mono flex items-center gap-1">
                                 <i data-lucide="clock" class="w-3 h-3 text-gold"></i> 53m
                             </span>
@@ -656,9 +575,8 @@
                     </div>
                 </article>
 
-                <!-- Dokumen 3 (BARU — Fitya Room Ep.18) -->
+                <!-- Dokumen 3 -->
                 <article class="reveal group rounded-3xl overflow-hidden border border-gold/35 bg-charcoal/85 backdrop-blur-md hover:border-gold/70 transition-all duration-500 shadow-2xl shadow-black/60 flex flex-col" style="transition-delay: 160ms;">
-                    <!-- Custom CSS/SVG Poster Cover 3 -->
                     <div class="relative aspect-video w-full overflow-hidden bg-[#0a0a0e] p-5 sm:p-6 flex flex-col justify-between border-b border-gold/20">
                         <svg class="absolute inset-0 w-full h-full opacity-40 group-hover:scale-105 transition-transform duration-700" viewBox="0 0 640 360" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
                             <defs>
@@ -679,9 +597,7 @@
                             <path d="M0 240 Q 160 120 320 220 T 640 130" stroke="url(#line3)" stroke-width="1.2" fill="none"/>
                         </svg>
                         <div class="relative z-10 flex items-center justify-between">
-                            <span class="px-2.5 py-1 rounded-full bg-gold/20 border border-gold/55 text-[10px] uppercase tracking-[0.18em] text-gold-light font-semibold">
-                                DOKUMEN 03 &bull; BARU
-                            </span>
+                            <span class="px-2.5 py-1 rounded-full bg-gold/20 border border-gold/55 text-[10px] uppercase tracking-[0.18em] text-gold-light font-semibold">DOKUMEN 03 &bull; BARU</span>
                             <span class="px-2.5 py-1 rounded-full bg-obsidian/80 border border-white/10 text-[10px] text-ivory/80 font-mono flex items-center gap-1">
                                 <i data-lucide="clock" class="w-3 h-3 text-gold"></i> 25m
                             </span>
@@ -744,6 +660,36 @@
             </div>
         </section>
 
+        <!-- KLIP PILIHAN: VIDEO ASLI (ibadah_adalah_rezeki.mp4) -->
+        <section id="klip-video" class="py-20 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
+            <div class="reveal text-center md:text-left md:flex items-end justify-between gap-6 mb-10">
+                <div>
+                    <p class="text-xs uppercase tracking-[0.26em] text-gold mb-3 font-medium">Klip Pilihan &bull; Video Asli</p>
+                    <h2 class="font-serif text-3xl sm:text-5xl text-ivory font-normal">
+                        Ibadah Adalah <span class="italic text-gold-light">Rezeki</span>
+                    </h2>
+                </div>
+                <p class="text-sm text-ivory/65 max-w-md leading-relaxed mt-4 md:mt-0">
+                    Cuplikan asli dari kajian <strong class="text-ivory">SUARA BERKELAS #132</strong> bersama Ustadz Abdurrahman Zahier, BBA (menit 00:54:25 &ndash; 00:55:25).
+                </p>
+            </div>
+
+            <div class="reveal luxury-card rounded-3xl overflow-hidden p-3 sm:p-4 border-gold/35 shadow-[0_24px_70px_rgba(0,0,0,0.75)]">
+                <div class="relative aspect-video w-full rounded-2xl overflow-hidden bg-black">
+                    <video class="w-full h-full object-contain" controls preload="metadata" playsinline>
+                        <source src="ibadah_adalah_rezeki.mp4" type="video/mp4">
+                        Browser Anda tidak mendukung pemutar video HTML5.
+                    </video>
+                </div>
+                <div class="pt-4 px-2 pb-1 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-ivory/70">
+                    <span>Pastikan file <code class="text-gold-light bg-white/5 px-1.5 py-0.5 rounded">ibadah_adalah_rezeki.mp4</code> berada di folder yang sama dengan <code class="text-gold-light bg-white/5 px-1.5 py-0.5 rounded">index.html</code> di GitHub.</span>
+                    <a href="https://youtu.be/0V5VvlUjFYE?t=3265" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-1.5 text-gold-light hover:text-gold transition-colors font-medium">
+                        <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Tonton di YouTube (54:25)
+                    </a>
+                </div>
+            </div>
+        </section>
+
         <!-- 6. GOLDEN QUOTES MARQUEE -->
         <section id="kutipan" class="py-20 border-y border-gold/15 bg-charcoal/45 backdrop-blur-sm overflow-hidden">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-10 text-center reveal">
@@ -754,10 +700,7 @@
             <div class="marquee-container relative w-full overflow-hidden py-4">
                 <div class="absolute inset-y-0 left-0 w-16 sm:w-32 bg-gradient-to-r from-obsidian to-transparent z-10 pointer-events-none"></div>
                 <div class="absolute inset-y-0 right-0 w-16 sm:w-32 bg-gradient-to-l from-obsidian to-transparent z-10 pointer-events-none"></div>
-
-                <div class="animate-marquee flex gap-6 px-3" id="marquee-track">
-                    <!-- Populated by JavaScript -->
-                </div>
+                <div class="animate-marquee flex gap-6 px-3" id="marquee-track"></div>
             </div>
         </section>
 
@@ -775,23 +718,13 @@
                 </p>
             </div>
 
-            <!-- Filter Tabs -->
             <div class="reveal flex flex-wrap items-center gap-3 mb-8" id="filter-tabs">
-                <button onclick="setFilter('all')" data-filter="all" class="filter-tab active px-5 py-2.5 rounded-full text-xs uppercase tracking-[0.12em]">
-                    Semua (19 Bab)
-                </button>
-                <button onclick="setFilter('seri1')" data-filter="seri1" class="filter-tab px-5 py-2.5 rounded-full text-xs uppercase tracking-[0.12em]">
-                    Seri #1: Suara Berkelas #132 (7 Bab)
-                </button>
-                <button onclick="setFilter('seri2')" data-filter="seri2" class="filter-tab px-5 py-2.5 rounded-full text-xs uppercase tracking-[0.12em]">
-                    Seri #2: Hakikat Kelelahan (6 Bab)
-                </button>
-                <button onclick="setFilter('seri3')" data-filter="seri3" class="filter-tab px-5 py-2.5 rounded-full text-xs uppercase tracking-[0.12em]">
-                    Seri #3: Fitya Room Ep.18 (6 Bab)
-                </button>
+                <button onclick="setFilter('all')" data-filter="all" class="filter-tab active px-5 py-2.5 rounded-full text-xs uppercase tracking-[0.12em]">Semua (19 Bab)</button>
+                <button onclick="setFilter('seri1')" data-filter="seri1" class="filter-tab px-5 py-2.5 rounded-full text-xs uppercase tracking-[0.12em]">Seri #1: Suara Berkelas #132 (7 Bab)</button>
+                <button onclick="setFilter('seri2')" data-filter="seri2" class="filter-tab px-5 py-2.5 rounded-full text-xs uppercase tracking-[0.12em]">Seri #2: Hakikat Kelelahan (6 Bab)</button>
+                <button onclick="setFilter('seri3')" data-filter="seri3" class="filter-tab px-5 py-2.5 rounded-full text-xs uppercase tracking-[0.12em]">Seri #3: Fitya Room Ep.18 (6 Bab)</button>
             </div>
 
-            <!-- Progress Bar Panel -->
             <div class="reveal mb-12 p-5 sm:p-6 rounded-2xl bg-charcoal/85 border border-gold/20 backdrop-blur-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <div class="w-full sm:w-2/3">
                     <div class="flex items-center justify-between text-xs mb-2.5">
@@ -807,10 +740,7 @@
                 </button>
             </div>
 
-            <!-- Chapter Grid -->
-            <div id="chapters-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7">
-                <!-- Populated by JavaScript -->
-            </div>
+            <div id="chapters-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7"></div>
         </section>
 
         <div class="gold-divider max-w-4xl mx-auto"></div>
@@ -819,18 +749,14 @@
         <section id="refleksi" class="py-24 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
             <div class="reveal text-center mb-12">
                 <p class="text-xs uppercase tracking-[0.26em] text-gold mb-3 font-medium">Refleksi Diri Interaktif</p>
-                <h2 class="font-serif text-3xl sm:text-5xl text-ivory mb-4">
-                    Cermin <span class="italic text-gold-light">Hati</span>
-                </h2>
+                <h2 class="font-serif text-3xl sm:text-5xl text-ivory mb-4">Cermin <span class="italic text-gold-light">Hati</span></h2>
                 <p class="text-sm text-ivory/70 max-w-xl mx-auto leading-relaxed">
                     Evaluasi singkat kondisi waktu, beban hati, dan kualitas kedekatanmu dengan Allah berdasarkan 19 bab pembelajaran dari Ustadz Abdurrahman Zahier, BBA.
                 </p>
             </div>
 
             <div class="reveal rounded-3xl bg-charcoal/90 border border-gold/25 p-6 sm:p-10 shadow-2xl shadow-black/60 backdrop-blur-xl">
-                <div id="quiz-container" class="space-y-8">
-                    <!-- Populated by JavaScript -->
-                </div>
+                <div id="quiz-container" class="space-y-8"></div>
 
                 <div class="mt-10 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
                     <p class="text-xs text-muted italic">Pilih jawaban yang paling jujur menggambarkan kondisi Anda saat ini.</p>
@@ -856,7 +782,7 @@
     <footer class="relative z-10 border-t border-gold/15 bg-obsidian py-12 px-4 sm:px-6 lg:px-8 no-print">
         <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
             <div>
-                <p class="font-serif text-lg text-gold-light mb-1">BARAKAH SPACE &mdash; Platform Pembelajaran Islam Modern</p>
+                <p class="font-serif text-lg text-gold-light mb-1">BARAKAH SPACE &mdash; Created by Asshuffah</p>
                 <p class="text-xs text-muted">Menghimpun intisari 3 kajian Ustadz Abdurrahman Zahier, BBA &bull; 19 Bab Lengkap.</p>
             </div>
             <div class="flex flex-wrap items-center justify-center gap-5 text-xs text-ivory/75">
@@ -934,7 +860,6 @@
     <!-- FULL STUDY DOCUMENT READER & PRINTABLE PDF MODAL -->
     <div id="doc-modal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/85 backdrop-blur-md" onclick="closeDocModal(event)">
         <div class="modal-panel relative w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-3xl bg-charcoal border border-gold/35 shadow-[0_25px_75px_rgba(0,0,0,0.9)]" onclick="event.stopPropagation()">
-            <!-- Top Action Bar (hidden when printing) -->
             <div class="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-3 px-6 sm:px-10 py-4 bg-obsidian/95 backdrop-blur-md border-b border-gold/20 no-print">
                 <span id="doc-badge" class="text-[11px] uppercase tracking-[0.2em] text-gold font-semibold"></span>
                 <div class="flex flex-wrap items-center gap-2">
@@ -949,11 +874,7 @@
                     </button>
                 </div>
             </div>
-
-            <!-- Printable Document Body -->
-            <div class="p-6 sm:p-12 space-y-8" id="doc-content">
-                <!-- Populated by JavaScript -->
-            </div>
+            <div class="p-6 sm:p-12 space-y-8" id="doc-content"></div>
         </div>
     </div>
 
@@ -964,17 +885,10 @@
     </div>
 
     <script>
-        // Data 19 Bab Pembelajaran dari 3 Video Ustadz Abdurrahman Zahier, BBA
         const chapters = [
-            // SERI #1 — SUARA BERKELAS #132 (7 Bab)
             {
-                id: 1,
-                series: 'seri1',
-                seriesLabel: 'Seri #1 • Suara Berkelas #132',
-                title: 'Tanda Tercabutnya Keberkahan Waktu',
-                timestamp: '03:02',
-                seconds: 182,
-                icon: 'hourglass',
+                id: 1, series: 'seri1', seriesLabel: 'Seri #1 • Suara Berkelas #132',
+                title: 'Tanda Tercabutnya Keberkahan Waktu', timestamp: '03:02', seconds: 182, icon: 'hourglass',
                 summary: 'Mengapa hari terasa sangat cepat, membuat kita lelah mendayung namun tetap merasa kosong dan tak berprogres.',
                 quote: 'Waktu lebih berharga dari uang. Uang yang hilang masih bisa dicari, namun waktu yang lewat tanpa keberkahan tak akan pernah kembali.',
                 points: [
@@ -989,13 +903,8 @@
                 ]
             },
             {
-                id: 2,
-                series: 'seri1',
-                seriesLabel: 'Seri #1 • Suara Berkelas #132',
-                title: 'Tanda-Tanda Ibadah yang Diterima',
-                timestamp: '12:06',
-                seconds: 726,
-                icon: 'sparkles',
+                id: 2, series: 'seri1', seriesLabel: 'Seri #1 • Suara Berkelas #132',
+                title: 'Tanda-Tanda Ibadah yang Diterima', timestamp: '12:06', seconds: 726, icon: 'sparkles',
                 summary: 'Kebaikan memiliki circle tersendiri. Satu amal yang diterima akan memanggil amal kebaikan lainnya.',
                 quote: 'Satu amal kebaikan yang diterima akan memanggil saudara-saudara kebaikan lainnya untuk datang.',
                 points: [
@@ -1010,13 +919,8 @@
                 ]
             },
             {
-                id: 3,
-                series: 'seri1',
-                seriesLabel: 'Seri #1 • Suara Berkelas #132',
-                title: 'Hidup Sebagai Proses Kurasi & Ujian',
-                timestamp: '18:21',
-                seconds: 1101,
-                icon: 'gem',
+                id: 3, series: 'seri1', seriesLabel: 'Seri #1 • Suara Berkelas #132',
+                title: 'Hidup Sebagai Proses Kurasi & Ujian', timestamp: '18:21', seconds: 1101, icon: 'gem',
                 summary: 'Ujian bukan untuk menjatuhkan, melainkan proses kurasi Allah agar kita layak naik ke level kehidupan berikutnya.',
                 quote: 'Jika hari ini engkau sedang diuji, artinya engkau dianggap memenuhi syarat oleh Allah untuk naik kelas.',
                 points: [
@@ -1031,13 +935,8 @@
                 ]
             },
             {
-                id: 4,
-                series: 'seri1',
-                seriesLabel: 'Seri #1 • Suara Berkelas #132',
-                title: 'Ruang Hampa (Emptiness) dalam Hati',
-                timestamp: '22:42',
-                seconds: 1362,
-                icon: 'heart-handshake',
+                id: 4, series: 'seri1', seriesLabel: 'Seri #1 • Suara Berkelas #132',
+                title: 'Ruang Hampa (Emptiness) dalam Hati', timestamp: '22:42', seconds: 1362, icon: 'heart-handshake',
                 summary: 'Kenikmatan dunia tidak pernah mampu mengisi kekosongan di dalam hati karena yang sakit adalah jiwanya, bukan fisiknya.',
                 quote: 'Kita sering memanjakan mata, telinga, dan perut—padahal yang sedang sakit adalah sang pemimpinnya: hati.',
                 points: [
@@ -1052,13 +951,8 @@
                 ]
             },
             {
-                id: 5,
-                series: 'seri1',
-                seriesLabel: 'Seri #1 • Suara Berkelas #132',
-                title: 'Konsep Rezeki yang Menenangkan',
-                timestamp: '45:39',
-                seconds: 2739,
-                icon: 'feather',
+                id: 5, series: 'seri1', seriesLabel: 'Seri #1 • Suara Berkelas #132',
+                title: 'Konsep Rezeki yang Menenangkan', timestamp: '45:39', seconds: 2739, icon: 'feather',
                 summary: 'Rezeki sudah dijamin di langit dan tak bisa diputus manusia. Bahkan kemudahan beribadah adalah rezeki terbesar.',
                 quote: 'Dahulu aku salat dhuha agar rezekiku lancar; setelah belajar, ternyata salat dhuha itu sendiri adalah rezeki yang jauh lebih besar.',
                 points: [
@@ -1073,13 +967,8 @@
                 ]
             },
             {
-                id: 6,
-                series: 'seri1',
-                seriesLabel: 'Seri #1 • Suara Berkelas #132',
-                title: 'Menjaga Jarak dengan Orang Toxic',
-                timestamp: '57:31',
-                seconds: 3451,
-                icon: 'wind',
+                id: 6, series: 'seri1', seriesLabel: 'Seri #1 • Suara Berkelas #132',
+                title: 'Menjaga Jarak dengan Orang Toxic', timestamp: '57:31', seconds: 3451, icon: 'wind',
                 summary: 'Seni hajrun jamil: menjaga jarak secara elegan tanpa kebencian, dengan batas mendiamkan maksimal 3 hari.',
                 quote: 'Seperti pepohonan dan kincir angin yang butuh jarak agar tetap tumbuh dan berfungsi, terkadang manusia pun butuh ruang.',
                 points: [
@@ -1094,13 +983,8 @@
                 ]
             },
             {
-                id: 7,
-                series: 'seri1',
-                seriesLabel: 'Seri #1 • Suara Berkelas #132',
-                title: 'Menghadapi Intimidasi & Kebencian',
-                timestamp: '01:09:00',
-                seconds: 4140,
-                icon: 'shield-check',
+                id: 7, series: 'seri1', seriesLabel: 'Seri #1 • Suara Berkelas #132',
+                title: 'Menghadapi Intimidasi & Kebencian', timestamp: '01:09:00', seconds: 4140, icon: 'shield-check',
                 summary: 'Intimidasi seperti angin kencang. Fokus mengokohkan akar karena Allah menanyakan respon kita, bukan sikap orang lain.',
                 quote: 'Yang ditanya Allah kelak adalah sikap dan respon kita, bukan bagaimana sikap orang lain kepada kita.',
                 points: [
@@ -1114,15 +998,9 @@
                     'Fokus pada kualitas diri dan perbaikan hubungan dengan Allah dibanding membalas kebencian.'
                 ]
             },
-            // SERI #2 — HAKIKAT KELELAHAN (6 Bab)
             {
-                id: 8,
-                series: 'seri2',
-                seriesLabel: 'Seri #2 • Hakikat Kelelahan',
-                title: 'Desain Dunia yang Melelahkan',
-                timestamp: '00:00',
-                seconds: 0,
-                icon: 'compass',
+                id: 8, series: 'seri2', seriesLabel: 'Seri #2 • Hakikat Kelelahan',
+                title: 'Desain Dunia yang Melelahkan', timestamp: '00:00', seconds: 0, icon: 'compass',
                 summary: 'Dunia memang sengaja didesain melelahkan bagi setiap manusia—baik kaya maupun miskin—agar kita merindukan surga.',
                 quote: 'Semua orang di dunia pasti lelah. Kalau dunia terlalu nyaman, kita tidak akan pernah sungguh-sungguh merindukan surga.',
                 points: [
@@ -1137,13 +1015,8 @@
                 ]
             },
             {
-                id: 9,
-                series: 'seri2',
-                seriesLabel: 'Seri #2 • Hakikat Kelelahan',
-                title: 'Ke Mana Lelah Diletakkan',
-                timestamp: '05:58',
-                seconds: 358,
-                icon: 'flame',
+                id: 9, series: 'seri2', seriesLabel: 'Seri #2 • Hakikat Kelelahan',
+                title: 'Ke Mana Lelah Diletakkan', timestamp: '05:58', seconds: 358, icon: 'flame',
                 summary: 'Taat itu lelah, maksiat pun lelah. Pertanyaan terpenting adalah: di jalan mana lelah kita akan dipertanggungjawabkan?',
                 quote: 'Istirahat pertama kali seorang mukmin adalah ketika kakinya pertama kali menginjak surga.',
                 points: [
@@ -1158,13 +1031,8 @@
                 ]
             },
             {
-                id: 10,
-                series: 'seri2',
-                seriesLabel: 'Seri #2 • Hakikat Kelelahan',
-                title: 'Dunia Tak Setara Sayap Nyamuk',
-                timestamp: '11:51',
-                seconds: 711,
-                icon: 'feather',
+                id: 10, series: 'seri2', seriesLabel: 'Seri #2 • Hakikat Kelelahan',
+                title: 'Dunia Tak Setara Sayap Nyamuk', timestamp: '11:51', seconds: 711, icon: 'feather',
                 summary: 'Nilainya dunia bahkan tak sebanding dengan setengah sayap nyamuk—pelajaran berharga dari ghanimah Perang Hunain.',
                 quote: 'Tidakkah kalian rela kaum lain pulang membawa unta dan kambing, sementara kalian pulang membawa Rasulullah?',
                 points: [
@@ -1179,13 +1047,8 @@
                 ]
             },
             {
-                id: 11,
-                series: 'seri2',
-                seriesLabel: 'Seri #2 • Hakikat Kelelahan',
-                title: 'Beban Hidup yang Sebenarnya: Dosa',
-                timestamp: '26:35',
-                seconds: 1595,
-                icon: 'anchor',
+                id: 11, series: 'seri2', seriesLabel: 'Seri #2 • Hakikat Kelelahan',
+                title: 'Beban Hidup yang Sebenarnya: Dosa', timestamp: '26:35', seconds: 1595, icon: 'anchor',
                 summary: 'Beban paling berat di punggung manusia bukanlah hutang atau sandwich generation, melainkan tumpukan dosa.',
                 quote: 'Dunia selalu membatasi kepuasan kita di kurva tertentu; hanya surga yang memberi kenikmatan tanpa batas kejenuhan.',
                 points: [
@@ -1200,13 +1063,8 @@
                 ]
             },
             {
-                id: 12,
-                series: 'seri2',
-                seriesLabel: 'Seri #2 • Hakikat Kelelahan',
-                title: 'Ar-Rahatu fil Jannah & Penggugur Dosa',
-                timestamp: '34:08',
-                seconds: 2048,
-                icon: 'sun',
+                id: 12, series: 'seri2', seriesLabel: 'Seri #2 • Hakikat Kelelahan',
+                title: 'Ar-Rahatu fil Jannah & Penggugur Dosa', timestamp: '34:08', seconds: 2048, icon: 'sun',
                 summary: 'Kenikmatan sejati tidak pernah diraih dengan bermalas-malasan. Lelahnya orang beriman justru menggugurkan dosa.',
                 quote: 'Ajruki ‘ala qadri nasabik — besarnya pahalamu berbanding lurus dengan besarnya lelah dan perjuanganmu.',
                 points: [
@@ -1221,13 +1079,8 @@
                 ]
             },
             {
-                id: 13,
-                series: 'seri2',
-                seriesLabel: 'Seri #2 • Hakikat Kelelahan',
-                title: 'Sabar Mengingatkan Anak Salat',
-                timestamp: '48:52',
-                seconds: 2932,
-                icon: 'home',
+                id: 13, series: 'seri2', seriesLabel: 'Seri #2 • Hakikat Kelelahan',
+                title: 'Sabar Mengingatkan Anak Salat', timestamp: '48:52', seconds: 2932, icon: 'home',
                 summary: 'Makna wastabir: sabar ekstra dan rutin dalam mendidik keluarga salat, serta dampak kesalehan orang tua hingga 7 keturunan.',
                 quote: 'Warisan terbesar seorang orang tua bukan sekadar harta yang habis, melainkan kesalehan yang menjaga keturunannya.',
                 points: [
@@ -1241,15 +1094,9 @@
                     'Ingatkan salat di rumah dengan kelembutan, keteladanan, dan konsistensi tanpa bosan.'
                 ]
             },
-            // SERI #3 — FITYA ROOM EP.18: HATI TERASA KOSONG (6 Bab)
             {
-                id: 14,
-                series: 'seri3',
-                seriesLabel: 'Seri #3 • Fitya Room Ep.18',
-                title: 'Fisik Beribadah, Hati Tidak Diajak',
-                timestamp: '00:37',
-                seconds: 37,
-                icon: 'heart',
+                id: 14, series: 'seri3', seriesLabel: 'Seri #3 • Fitya Room Ep.18',
+                title: 'Fisik Beribadah, Hati Tidak Diajak', timestamp: '00:37', seconds: 37, icon: 'heart',
                 summary: 'Mengapa sudah salat, ngaji, dan ikut kajian tapi hati masih kosong? Karena hanya fisik yang beribadah tanpa melibatkan hati.',
                 quote: 'Ketenangan (sakinah) itu datangnya vertikal dari Allah, bukan horizontal dari pengakuan atau validasi makhluk.',
                 points: [
@@ -1264,13 +1111,8 @@
                 ]
             },
             {
-                id: 15,
-                series: 'seri3',
-                seriesLabel: 'Seri #3 • Fitya Room Ep.18',
-                title: 'Rahasia Doa & Kegelisahan sebagai Kafarat',
-                timestamp: '05:28',
-                seconds: 328,
-                icon: 'sparkles',
+                id: 15, series: 'seri3', seriesLabel: 'Seri #3 • Fitya Room Ep.18',
+                title: 'Rahasia Doa & Kegelisahan sebagai Kafarat', timestamp: '05:28', seconds: 328, icon: 'sparkles',
                 summary: 'Setiap doa pasti direspons Allah dalam 3 bentuk, dan kegelisahan yang hadir bisa menjadi penggugur dosa (kafarat).',
                 quote: 'Mengingat manusia itu adalah penyakit, sedangkan mengingat Allah adalah obat yang menenangkan jiwa.',
                 points: [
@@ -1285,13 +1127,8 @@
                 ]
             },
             {
-                id: 16,
-                series: 'seri3',
-                seriesLabel: 'Seri #3 • Fitya Room Ep.18',
-                title: 'Memahami Futur & Bahaya Berlebih dalam Hal Mubah',
-                timestamp: '08:30',
-                seconds: 510,
-                icon: 'battery-warning',
+                id: 16, series: 'seri3', seriesLabel: 'Seri #3 • Fitya Room Ep.18',
+                title: 'Memahami Futur & Bahaya Berlebih dalam Hal Mubah', timestamp: '08:30', seconds: 510, icon: 'battery-warning',
                 summary: 'Iman itu fluktuatif. Kenali penyebab utama futur agar kita tidak larut dalam kelemahan semangat beribadah.',
                 quote: 'Setiap amalan memiliki masa semangat dan masa futur; yang membedakan adalah bagaimana kita segera bangkit dan memohon ampun.',
                 points: [
@@ -1306,13 +1143,8 @@
                 ]
             },
             {
-                id: 17,
-                series: 'seri3',
-                seriesLabel: 'Seri #3 • Fitya Room Ep.18',
-                title: 'Ketenangan Hati vs Kenyamanan Fisik',
-                timestamp: '11:11',
-                seconds: 671,
-                icon: 'heart-handshake',
+                id: 17, series: 'seri3', seriesLabel: 'Seri #3 • Fitya Room Ep.18',
+                title: 'Ketenangan Hati vs Kenyamanan Fisik', timestamp: '11:11', seconds: 671, icon: 'heart-handshake',
                 summary: 'Membedakan self-healing versi hawa nafsu dengan ketenangan hakiki. Fasilitas mewah pun tak menjamin tidur yang nyenyak.',
                 quote: 'Di dalam hati ada relung kesunyian dan kekosongan yang tak akan pernah terisi kecuali dengan kembali kepada Allah.',
                 points: [
@@ -1327,13 +1159,8 @@
                 ]
             },
             {
-                id: 18,
-                series: 'seri3',
-                seriesLabel: 'Seri #3 • Fitya Room Ep.18',
-                title: 'Mendahulukan Iman Sebelum Teknis Syariat',
-                timestamp: '14:39',
-                seconds: 879,
-                icon: 'book-open',
+                id: 18, series: 'seri3', seriesLabel: 'Seri #3 • Fitya Room Ep.18',
+                title: 'Mendahulukan Iman Sebelum Teknis Syariat', timestamp: '14:39', seconds: 879, icon: 'book-open',
                 summary: 'Banyak kehampaan terjadi karena kita tahu teknis ibadah, tetapi tidak memiliki ruh keimanan dan tauhid di baliknya.',
                 quote: 'Agama bukan sekadar ritual teknis atau validasi lingkungan, melainkan keimanan dan munajat seorang hamba kepada Rabbnya.',
                 points: [
@@ -1348,13 +1175,8 @@
                 ]
             },
             {
-                id: 19,
-                series: 'seri3',
-                seriesLabel: 'Seri #3 • Fitya Room Ep.18',
-                title: 'Fafirru Ilallah: Pulang Sebelum Terlambat',
-                timestamp: '19:35',
-                seconds: 1175,
-                icon: 'compass',
+                id: 19, series: 'seri3', seriesLabel: 'Seri #3 • Fitya Room Ep.18',
+                title: 'Fafirru Ilallah: Pulang Sebelum Terlambat', timestamp: '19:35', seconds: 1175, icon: 'compass',
                 summary: 'Untuk anak muda (24–30 tahun) yang terjebak standar duniawi: tidak ada tempat lari dari Allah, pulanglah sebelum terlambat.',
                 quote: 'Seorang anak selalu merasa paling tenang di pelukan ibunya—padahal kasih sayang Allah jauh melebihi kasih sayang seorang ibu.',
                 points: [
@@ -1441,19 +1263,15 @@
             }
         ];
 
-        // State
         let completedChapters = JSON.parse(localStorage.getItem('barakah_space_completed')) || [];
         let currentFilter = 'all';
         let activeModalId = null;
 
-        // Render Chapters
         function renderChapters() {
             const grid = document.getElementById('chapters-grid');
             grid.innerHTML = '';
 
-            const filtered = currentFilter === 'all'
-                ? chapters
-                : chapters.filter(ch => ch.series === currentFilter);
+            const filtered = currentFilter === 'all' ? chapters : chapters.filter(ch => ch.series === currentFilter);
 
             filtered.forEach((ch, idx) => {
                 const isDone = completedChapters.includes(ch.id);
@@ -1500,7 +1318,7 @@
                 grid.appendChild(card);
             });
 
-            lucide.createIcons();
+            if (window.lucide) lucide.createIcons();
             observeReveals();
             updateProgressUI();
         }
@@ -1521,15 +1339,11 @@
             }
             localStorage.setItem('barakah_space_completed', JSON.stringify(completedChapters));
             renderChapters();
-            if (activeModalId === id) {
-                updateModalCompleteBtn(id);
-            }
+            if (activeModalId === id) updateModalCompleteBtn(id);
         }
 
         function toggleCompleteFromModal() {
-            if (activeModalId !== null) {
-                toggleComplete(activeModalId);
-            }
+            if (activeModalId !== null) toggleComplete(activeModalId);
         }
 
         function resetProgress() {
@@ -1551,11 +1365,9 @@
             document.getElementById('panel-progress-bar').style.width = `${pct}%`;
         }
 
-        // Chapter Modal
         function openModal(id) {
             const ch = chapters.find(c => c.id === id);
             if (!ch) return;
-
             activeModalId = id;
             const baseUrl = docMeta[ch.series].url;
 
@@ -1585,7 +1397,7 @@
             updateModalCompleteBtn(id);
             document.getElementById('chapter-modal').classList.add('open');
             document.body.style.overflow = 'hidden';
-            lucide.createIcons();
+            if (window.lucide) lucide.createIcons();
         }
 
         function updateModalCompleteBtn(id) {
@@ -1598,7 +1410,7 @@
                 btn.className = 'w-full sm:w-auto px-6 py-3 rounded-full text-xs uppercase tracking-[0.15em] font-semibold transition-all flex items-center justify-center gap-2 bg-gradient-to-r from-gold-dark via-gold to-gold-light text-obsidian hover:shadow-[0_0_20px_rgba(212,175,55,0.4)]';
                 btn.innerHTML = `<i data-lucide="check" class="w-4 h-4"></i> Tandai Selesai`;
             }
-            lucide.createIcons();
+            if (window.lucide) lucide.createIcons();
         }
 
         function closeModal(event) {
@@ -1608,7 +1420,6 @@
             activeModalId = null;
         }
 
-        // Document Reader & Print PDF Modal
         function openDocModal(seriesKey) {
             const meta = docMeta[seriesKey];
             const items = chapters.filter(c => c.series === seriesKey);
@@ -1652,7 +1463,7 @@
             document.getElementById('doc-content').innerHTML = html;
             document.getElementById('doc-modal').classList.add('open');
             document.body.style.overflow = 'hidden';
-            lucide.createIcons();
+            if (window.lucide) lucide.createIcons();
         }
 
         function closeDocModal(event) {
@@ -1661,7 +1472,6 @@
             document.body.style.overflow = '';
         }
 
-        // Toast Notification Helper
         let toastTimer = null;
         function showToast(message) {
             const toast = document.getElementById('toast');
@@ -1676,11 +1486,9 @@
             }, 5200);
         }
 
-        // Helper: Build Clean Book-Style HTML for PDF Print or Word .doc
         function buildBookHTML(seriesKey, isWordDoc = false) {
             const meta = docMeta[seriesKey];
             const items = chapters.filter(c => c.series === seriesKey);
-
             const chaptersHtml = items.map(ch => `
                 <section class="chapter">
                     <div class="chapter-header">
@@ -1690,16 +1498,10 @@
                     <h2 class="chapter-title">${ch.title}</h2>
                     <blockquote class="quote">&ldquo;${ch.quote}&rdquo;</blockquote>
                     <h3 class="subhead">Uraian Materi Mendalam</h3>
-                    <ul class="points">
-                        ${ch.points.map(pt => `<li>${pt}</li>`).join('')}
-                    </ul>
-                    <div class="dalil-box">
-                        <strong>Dalil &amp; Kaidah:</strong> ${ch.dalil}
-                    </div>
+                    <ul class="points">${ch.points.map(pt => `<li>${pt}</li>`).join('')}</ul>
+                    <div class="dalil-box"><strong>Dalil &amp; Kaidah:</strong> ${ch.dalil}</div>
                     <h3 class="subhead">Langkah Aksi Nyata</h3>
-                    <ul class="actions">
-                        ${ch.actions.map(act => `<li>${act}</li>`).join('')}
-                    </ul>
+                    <ul class="actions">${ch.actions.map(act => `<li>${act}</li>`).join('')}</ul>
                 </section>
             `).join('');
 
@@ -1713,109 +1515,22 @@
     <meta charset="UTF-8">
     <title>BARAKAH SPACE — ${meta.title}</title>
     <style>
-        body {
-            font-family: Georgia, "Times New Roman", serif;
-            color: #1f1f24;
-            background: #ffffff;
-            margin: 0;
-            padding: 36px 42px;
-            line-height: 1.65;
-        }
-        .cover {
-            border-bottom: 2px solid #b89228;
-            padding-bottom: 18px;
-            margin-bottom: 28px;
-        }
-        .brand {
-            font-family: Arial, sans-serif;
-            font-size: 10pt;
-            letter-spacing: 2.5px;
-            text-transform: uppercase;
-            color: #9c7c1a;
-            font-weight: bold;
-            margin: 0 0 6px 0;
-        }
-        .doc-title {
-            font-size: 24pt;
-            color: #111115;
-            margin: 0 0 8px 0;
-            line-height: 1.2;
-        }
-        .meta {
-            font-family: Arial, sans-serif;
-            font-size: 9.5pt;
-            color: #555555;
-            margin: 2px 0;
-        }
-        .chapter {
-            page-break-inside: avoid;
-            margin-bottom: 26px;
-            padding-bottom: 18px;
-            border-bottom: 1px solid #e2d9c2;
-        }
+        body { font-family: Georgia, "Times New Roman", serif; color: #1f1f24; background: #ffffff; margin: 0; padding: 36px 42px; line-height: 1.65; }
+        .cover { border-bottom: 2px solid #b89228; padding-bottom: 18px; margin-bottom: 28px; }
+        .brand { font-family: Arial, sans-serif; font-size: 10pt; letter-spacing: 2.5px; text-transform: uppercase; color: #9c7c1a; font-weight: bold; margin: 0 0 6px 0; }
+        .doc-title { font-size: 24pt; color: #111115; margin: 0 0 8px 0; line-height: 1.2; }
+        .meta { font-family: Arial, sans-serif; font-size: 9.5pt; color: #555555; margin: 2px 0; }
+        .chapter { page-break-inside: avoid; margin-bottom: 26px; padding-bottom: 18px; border-bottom: 1px solid #e2d9c2; }
         .chapter:last-child { border-bottom: none; }
-        .chapter-header {
-            font-family: Arial, sans-serif;
-            font-size: 8.5pt;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            color: #9c7c1a;
-            margin-bottom: 4px;
-            display: flex;
-            justify-content: space-between;
-        }
-        .chapter-title {
-            font-size: 15pt;
-            color: #141418;
-            margin: 0 0 10px 0;
-        }
-        .quote {
-            border-left: 3px solid #c9a227;
-            background: #fbf8ef;
-            padding: 10px 14px;
-            margin: 10px 0 14px 0;
-            font-style: italic;
-            color: #4a3d14;
-            font-size: 11pt;
-        }
-        .subhead {
-            font-family: Arial, sans-serif;
-            font-size: 9.5pt;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: #7c6112;
-            margin: 12px 0 6px 0;
-        }
-        .points, .actions {
-            font-family: Arial, sans-serif;
-            font-size: 10pt;
-            margin: 0 0 10px 0;
-            padding-left: 20px;
-            color: #2b2b30;
-        }
+        .chapter-header { font-family: Arial, sans-serif; font-size: 8.5pt; text-transform: uppercase; letter-spacing: 1.5px; color: #9c7c1a; margin-bottom: 4px; display: flex; justify-content: space-between; }
+        .chapter-title { font-size: 15pt; color: #141418; margin: 0 0 10px 0; }
+        .quote { border-left: 3px solid #c9a227; background: #fbf8ef; padding: 10px 14px; margin: 10px 0 14px 0; font-style: italic; color: #4a3d14; font-size: 11pt; }
+        .subhead { font-family: Arial, sans-serif; font-size: 9.5pt; text-transform: uppercase; letter-spacing: 1px; color: #7c6112; margin: 12px 0 6px 0; }
+        .points, .actions { font-family: Arial, sans-serif; font-size: 10pt; margin: 0 0 10px 0; padding-left: 20px; color: #2b2b30; }
         .points li, .actions li { margin-bottom: 5px; }
-        .dalil-box {
-            font-family: Arial, sans-serif;
-            font-size: 9.5pt;
-            background: #f6f4ee;
-            border: 1px solid #dfd4b6;
-            padding: 9px 12px;
-            margin: 10px 0;
-            font-style: italic;
-            color: #333338;
-        }
-        .footer {
-            margin-top: 28px;
-            padding-top: 12px;
-            border-top: 1px solid #d9d9d9;
-            font-family: Arial, sans-serif;
-            font-size: 8.5pt;
-            color: #777777;
-            text-align: center;
-        }
-        @media print {
-            body { padding: 14px 20px; }
-        }
+        .dalil-box { font-family: Arial, sans-serif; font-size: 9.5pt; background: #f6f4ee; border: 1px solid #dfd4b6; padding: 9px 12px; margin: 10px 0; font-style: italic; color: #333338; }
+        .footer { margin-top: 28px; padding-top: 12px; border-top: 1px solid #d9d9d9; font-family: Arial, sans-serif; font-size: 8.5pt; color: #777777; text-align: center; }
+        @media print { body { padding: 14px 20px; } }
     </style>
 </head>
 <body>
@@ -1826,14 +1541,11 @@
         <p class="meta"><strong>Sumber Video:</strong> ${meta.source} &mdash; ${meta.url}</p>
     </div>
     ${chaptersHtml}
-    <div class="footer">
-        Disusun oleh BARAKAH SPACE &mdash; Platform Pembelajaran Islam Modern &bull; Gunakan catatan ini untuk belajar dan merenung.
-    </div>
+    <div class="footer">Disusun oleh BARAKAH SPACE &mdash; Created by Asshuffah &bull; Gunakan catatan ini untuk belajar dan merenung.</div>
 </body>
 </html>`;
         }
 
-        // Option 1: Download PDF (opens clean printable book view and triggers Save as PDF dialog)
         function downloadAsPDF(seriesKey) {
             const bookHtml = buildBookHTML(seriesKey, false);
             const printWin = window.open('', '_blank', 'width=900,height=720');
@@ -1842,20 +1554,14 @@
                 printWin.document.write(bookHtml);
                 printWin.document.close();
                 showToast('Jendela PDF terbuka — pilih "Save as PDF / Simpan sebagai PDF" pada dialog cetak.');
-                setTimeout(() => {
-                    printWin.focus();
-                    printWin.print();
-                }, 450);
+                setTimeout(() => { printWin.focus(); printWin.print(); }, 450);
             } else {
                 openDocModal(seriesKey);
                 showToast('Popup diblokir browser. Membuka pratinjau cetak — pilih "Save as PDF".');
-                setTimeout(() => {
-                    window.print();
-                }, 400);
+                setTimeout(() => { window.print(); }, 400);
             }
         }
 
-        // Option 2: Download Editable (.doc) compatible with Microsoft Word & Google Docs
         function downloadAsDoc(seriesKey) {
             const meta = docMeta[seriesKey];
             const wordHtml = buildBookHTML(seriesKey, true);
@@ -1872,13 +1578,9 @@
         }
 
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
-                closeModal();
-                closeDocModal();
-            }
+            if (e.key === 'Escape') { closeModal(); closeDocModal(); }
         });
 
-        // Marquee
         function renderMarquee() {
             const track = document.getElementById('marquee-track');
             const doubled = [...marqueeQuotes, ...marqueeQuotes];
@@ -1890,7 +1592,6 @@
             `).join('');
         }
 
-        // Quiz
         function renderQuiz() {
             const container = document.getElementById('quiz-container');
             container.innerHTML = quizQuestions.map((q, idx) => `
@@ -1913,10 +1614,7 @@
             let answered = 0;
             quizQuestions.forEach(q => {
                 const selected = document.querySelector(`input[name="${q.id}"]:checked`);
-                if (selected) {
-                    total += parseInt(selected.value, 10);
-                    answered++;
-                }
+                if (selected) { total += parseInt(selected.value, 10); answered++; }
             });
 
             const resBox = document.getElementById('quiz-result');
@@ -1950,7 +1648,6 @@
             resBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }
 
-        // Scroll Progress Bar
         window.addEventListener('scroll', () => {
             const scrollTop = window.scrollY;
             const docHeight = document.documentElement.scrollHeight - window.innerHeight;
@@ -1958,26 +1655,25 @@
             document.getElementById('scroll-progress').style.width = `${scrollPct}%`;
         });
 
-        // IntersectionObserver
         function observeReveals() {
             const observer = new IntersectionObserver((entries) => {
                 entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('active');
-                    }
+                    if (entry.isIntersecting) entry.target.classList.add('active');
                 });
             }, { threshold: 0.1 });
-
             document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
         }
 
-        // Init
         document.addEventListener('DOMContentLoaded', () => {
-            renderChapters();
-            renderMarquee();
-            renderQuiz();
-            observeReveals();
-            lucide.createIcons();
+            try {
+                renderChapters();
+                renderMarquee();
+                renderQuiz();
+                observeReveals();
+                if (window.lucide) lucide.createIcons();
+            } catch (err) {
+                console.error('Initialization error:', err);
+            }
         });
     </script>
 </body>
